@@ -34,6 +34,20 @@
                   radial-gradient(ellipse 60% 40% at 80% 80%,rgba(6,182,212,.1) 0%,transparent 60%);
       pointer-events:none; z-index:0;
     }
+    
+    /* Login Page */
+    #login-page { position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; background:var(--bg); }
+    .login-box { background:var(--bg-card); border:1px solid var(--border); border-radius:24px; padding:40px; width:100%; max-width:400px; box-shadow:var(--shadow); text-align:center; }
+    .login-logo { margin-bottom:24px; }
+    .login-logo .logo-icon { width:64px; height:64px; font-size:32px; margin:0 auto 16px; }
+    .login-logo h2 { font-size:24px; }
+    .login-box input { width:100%; margin-bottom:16px; padding:12px 16px; }
+    .login-box .btn { width:100%; justify-content:center; padding:12px; font-size:15px; }
+    .demo-creds { margin-top:24px; padding-top:24px; border-top:1px solid var(--border); text-align:left; font-size:12px; color:var(--text-muted); }
+    .demo-creds p { margin-bottom:8px; }
+    
+    #app-container { display:none; }
+    
     .sidebar {
       position:fixed; top:0; left:0; width:240px; height:100vh;
       background:var(--bg-card); border-right:1px solid var(--border);
@@ -47,6 +61,15 @@
     .nav-item:hover { background:var(--glass); color:var(--text); }
     .nav-item.active { background:linear-gradient(135deg,rgba(99,102,241,.25),rgba(6,182,212,.1)); color:var(--primary-light); border:1px solid rgba(99,102,241,.3); }
     .nav-item .nav-icon { font-size:18px; width:22px; text-align:center; }
+    
+    .user-profile { margin-top:auto; padding:20px; border-top:1px solid var(--border); display:flex; align-items:center; gap:12px; }
+    .avatar { width:36px; height:36px; background:var(--glass); border-radius:50%; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); }
+    .user-info { flex:1; overflow:hidden; }
+    .user-name { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .user-role { font-size:11px; color:var(--text-muted); }
+    .btn-logout { background:none; border:none; color:var(--text-muted); cursor:pointer; padding:4px; border-radius:4px; }
+    .btn-logout:hover { color:var(--danger); background:rgba(239,68,68,0.1); }
+    
     .main { margin-left:240px; min-height:100vh; position:relative; z-index:1; }
     .topbar { background:rgba(26,26,46,.8); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:16px 32px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:50; }
     .topbar h1 { font-size:20px; font-weight:700; }
@@ -146,165 +169,204 @@
     ::-webkit-scrollbar-track { background:transparent; }
     ::-webkit-scrollbar-thumb { background:rgba(255,255,255,.12); border-radius:3px; }
     ::-webkit-scrollbar-thumb:hover { background:rgba(255,255,255,.2); }
+    
+    /* Role specific CSS classes */
+    .teacher-only { display: none !important; }
+    body.role-teacher .teacher-only { display: flex !important; }
+    body.role-teacher .teacher-only-block { display: block !important; }
+    body.role-teacher tr .teacher-only { display: flex !important; }
+    body.role-teacher .teacher-only-table { display: table-cell !important; }
   </style>
 </head>
 <body>
 
-<aside class="sidebar">
-  <div class="sidebar-logo">
-    <div class="logo-icon">🎓</div>
-    <div class="logo-text">Quản Lý <span>Sinh Viên</span></div>
-  </div>
-  <nav>
-    <div class="nav-item active" id="nav-dashboard" onclick="showPage('dashboard')"><span class="nav-icon">📊</span> Tổng Quan</div>
-    <div class="nav-item" id="nav-students" onclick="showPage('students')"><span class="nav-icon">👤</span> Sinh Viên</div>
-    <div class="nav-item" id="nav-classes" onclick="showPage('classes')"><span class="nav-icon">🏫</span> Lớp Học</div>
-    <div class="nav-item" id="nav-grades" onclick="showPage('grades')"><span class="nav-icon">📝</span> Điểm Số</div>
-    <div class="nav-item" id="nav-search" onclick="showPage('search')"><span class="nav-icon">🔍</span> Tìm Kiếm</div>
-  </nav>
-</aside>
-
-<div class="main">
-  <div class="topbar">
-    <div>
-      <h1 id="page-title">Tổng Quan</h1>
-      <div class="topbar-subtitle" id="page-subtitle">Thống kê tổng thể hệ thống</div>
+<!-- Login Page -->
+<div id="login-page">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="logo-icon">🎓</div>
+      <h2>Đăng Nhập</h2>
     </div>
-    <div class="topbar-right">
-      <button class="btn-icon" onclick="refreshAll()" title="Làm mới">🔄</button>
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <input type="text" id="login-username" placeholder="Tên đăng nhập" required>
+      <input type="password" id="login-password" placeholder="Mật khẩu" required>
+      <button type="submit" class="btn btn-primary" id="login-btn">Đăng Nhập</button>
+    </form>
+    
+    <div class="demo-creds">
+      <p><strong>Tài khoản Demo:</strong></p>
+      <p>👨‍🏫 Giáo viên: <code>giaovien</code> / <code>123456</code></p>
+      <p>👨‍🎓 Sinh viên: <code>sinhvien01</code> / <code>123456</code></p>
     </div>
   </div>
+</div>
 
-  <div class="content">
-
-    <!-- DASHBOARD -->
-    <div class="page active" id="page-dashboard">
-      <div class="stats-grid">
-        <div class="stat-card blue"><span class="stat-icon">👤</span><div class="stat-value" id="dash-students">–</div><div class="stat-label">Tổng Sinh Viên</div></div>
-        <div class="stat-card cyan"><span class="stat-icon">🏫</span><div class="stat-value" id="dash-classes">–</div><div class="stat-label">Tổng Lớp Học</div></div>
-        <div class="stat-card green"><span class="stat-icon">⭐</span><div class="stat-value" id="dash-avg">–</div><div class="stat-label">Điểm TB Toàn Trường</div></div>
-        <div class="stat-card orange"><span class="stat-icon">🏆</span><div class="stat-value" id="dash-gioi">–</div><div class="stat-label">Sinh Viên Giỏi</div></div>
+<!-- Main App -->
+<div id="app-container">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🎓</div>
+      <div class="logo-text">Quản Lý <span>Sinh Viên</span></div>
+    </div>
+    <nav>
+      <div class="nav-item active" id="nav-dashboard" onclick="showPage('dashboard')"><span class="nav-icon">📊</span> Tổng Quan</div>
+      <div class="nav-item" id="nav-students" onclick="showPage('students')"><span class="nav-icon">👤</span> Sinh Viên</div>
+      <div class="nav-item teacher-only" id="nav-classes" onclick="showPage('classes')"><span class="nav-icon">🏫</span> Lớp Học</div>
+      <div class="nav-item teacher-only" id="nav-grades" onclick="showPage('grades')"><span class="nav-icon">📝</span> Điểm Số</div>
+      <div class="nav-item" id="nav-search" onclick="showPage('search')"><span class="nav-icon">🔍</span> Tìm Kiếm</div>
+    </nav>
+    
+    <div class="user-profile">
+      <div class="avatar" id="user-avatar">👤</div>
+      <div class="user-info">
+        <div class="user-name" id="user-display-name">Người dùng</div>
+        <div class="user-role" id="user-role-label">Role</div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <button class="btn-logout" onclick="handleLogout()" title="Đăng xuất">🚪</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="page-title">Tổng Quan</h1>
+        <div class="topbar-subtitle" id="page-subtitle">Thống kê tổng thể hệ thống</div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-icon" onclick="refreshAll()" title="Làm mới">🔄</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card blue"><span class="stat-icon">👤</span><div class="stat-value" id="dash-students">–</div><div class="stat-label">Tổng Sinh Viên</div></div>
+          <div class="stat-card cyan teacher-only-block" style="display:none;"><span class="stat-icon">🏫</span><div class="stat-value" id="dash-classes">–</div><div class="stat-label">Tổng Lớp Học</div></div>
+          <div class="stat-card green"><span class="stat-icon">⭐</span><div class="stat-value" id="dash-avg">–</div><div class="stat-label">Điểm TB Hệ Thống</div></div>
+          <div class="stat-card orange"><span class="stat-icon">🏆</span><div class="stat-value" id="dash-gioi">–</div><div class="stat-label">Sinh Viên Giỏi</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Xếp Loại Học Lực</div><div class="card-subtitle">Phân bổ theo kết quả học tập</div></div></div>
+            <div id="dash-classification" class="class-grid"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Sinh Viên Theo Lớp</div><div class="card-subtitle">Phân bổ sinh viên theo lớp học</div></div></div>
+            <div id="dash-by-class"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENTS -->
+      <div class="page" id="page-students">
+        <div class="card teacher-only-block" style="display:none;">
+          <div class="card-header"><div><div class="card-title">Thêm Sinh Viên Mới</div><div class="card-subtitle">Điền đầy đủ thông tin sinh viên</div></div></div>
+          <form id="addStudentForm" onsubmit="addStudent(event)">
+            <div class="form-grid">
+              <div class="form-group"><label>Họ và Tên *</label><input id="sv-fullName" placeholder="Nguyễn Văn A" required></div>
+              <div class="form-group"><label>Ngày Sinh *</label><input id="sv-dob" type="date" required></div>
+              <div class="form-group"><label>Giới Tính</label><select id="sv-gender"><option value="Nam">Nam</option><option value="Nữ">Nữ</option><option value="Khác">Khác</option></select></div>
+              <div class="form-group"><label>Số Điện Thoại</label><input id="sv-phone" placeholder="0912345678"></div>
+              <div class="form-group"><label>Email</label><input id="sv-email" type="email" placeholder="sinhvien@email.com"></div>
+              <div class="form-group"><label>Lớp Học</label><select id="sv-classId"><option value="">-- Chưa xếp lớp --</option></select></div>
+              <div class="form-group full"><label>Địa Chỉ</label><input id="sv-address" placeholder="123 Đường ABC, Quận X, TP.HCM"></div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">➕ Thêm Sinh Viên</button>
+              <button type="reset" class="btn btn-outline">↩ Đặt Lại</button>
+            </div>
+          </form>
+        </div>
         <div class="card">
-          <div class="card-header"><div><div class="card-title">Xếp Loại Học Lực</div><div class="card-subtitle">Phân bổ theo kết quả học tập</div></div></div>
-          <div id="dash-classification" class="class-grid"></div>
+          <div class="card-header">
+            <div><div class="card-title">Danh Sách Sinh Viên</div><div class="card-subtitle" id="sv-count">Đang tải...</div></div>
+            <div class="search-bar"><input id="sv-search" placeholder="Tìm kiếm..." oninput="filterStudents()"></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Họ Tên</th><th>Ngày Sinh</th><th>Giới Tính</th><th>SĐT</th><th>Lớp</th><th>Thao Tác</th></tr></thead>
+              <tbody id="sv-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLASSES -->
+      <div class="page" id="page-classes">
+        <div class="card teacher-only-block" style="display:none;">
+          <div class="card-header"><div><div class="card-title">Thêm Lớp Học Mới</div></div></div>
+          <form id="addClassForm" onsubmit="addClass(event)">
+            <div class="form-grid">
+              <div class="form-group"><label>Tên Lớp *</label><input id="cls-name" placeholder="CNTT01" required></div>
+              <div class="form-group"><label>Khoa / Ngành</label><input id="cls-dept" placeholder="Công nghệ thông tin"></div>
+              <div class="form-group"><label>Giáo Viên Chủ Nhiệm</label><input id="cls-teacher" placeholder="TS. Nguyễn Văn B"></div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">➕ Thêm Lớp</button>
+              <button type="reset" class="btn btn-outline">↩ Đặt Lại</button>
+            </div>
+          </form>
         </div>
         <div class="card">
-          <div class="card-header"><div><div class="card-title">Sinh Viên Theo Lớp</div><div class="card-subtitle">Phân bổ sinh viên theo lớp học</div></div></div>
-          <div id="dash-by-class"></div>
+          <div class="card-header"><div><div class="card-title">Danh Sách Lớp Học</div><div class="card-subtitle" id="cls-count">Đang tải...</div></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Tên Lớp</th><th>Khoa / Ngành</th><th>GVCN</th><th>Sĩ Số</th><th class="teacher-only-table" style="display:none;">Thao Tác</th></tr></thead>
+              <tbody id="cls-tbody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- STUDENTS -->
-    <div class="page" id="page-students">
-      <div class="card">
-        <div class="card-header"><div><div class="card-title">Thêm Sinh Viên Mới</div><div class="card-subtitle">Điền đầy đủ thông tin sinh viên</div></div></div>
-        <form id="addStudentForm" onsubmit="addStudent(event)">
-          <div class="form-grid">
-            <div class="form-group"><label>Họ và Tên *</label><input id="sv-fullName" placeholder="Nguyễn Văn A" required></div>
-            <div class="form-group"><label>Ngày Sinh *</label><input id="sv-dob" type="date" required></div>
-            <div class="form-group"><label>Giới Tính</label><select id="sv-gender"><option value="Nam">Nam</option><option value="Nữ">Nữ</option><option value="Khác">Khác</option></select></div>
-            <div class="form-group"><label>Số Điện Thoại</label><input id="sv-phone" placeholder="0912345678"></div>
-            <div class="form-group"><label>Email</label><input id="sv-email" type="email" placeholder="sinhvien@email.com"></div>
-            <div class="form-group"><label>Lớp Học</label><select id="sv-classId"><option value="">-- Chưa xếp lớp --</option></select></div>
-            <div class="form-group full"><label>Địa Chỉ</label><input id="sv-address" placeholder="123 Đường ABC, Quận X, TP.HCM"></div>
-          </div>
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">➕ Thêm Sinh Viên</button>
-            <button type="reset" class="btn btn-outline">↩ Đặt Lại</button>
-          </div>
-        </form>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div><div class="card-title">Danh Sách Sinh Viên</div><div class="card-subtitle" id="sv-count">Đang tải...</div></div>
-          <div class="search-bar"><input id="sv-search" placeholder="Tìm kiếm..." oninput="filterStudents()"></div>
+      <!-- GRADES -->
+      <div class="page" id="page-grades">
+        <div class="card teacher-only-block" style="display:none;">
+          <div class="card-header"><div><div class="card-title">Nhập Điểm Mới</div></div></div>
+          <form id="addGradeForm" onsubmit="addGrade(event)">
+            <div class="form-grid">
+              <div class="form-group"><label>Sinh Viên *</label><select id="gd-studentId" required><option value="">-- Chọn sinh viên --</option></select></div>
+              <div class="form-group"><label>Môn Học *</label><input id="gd-subject" placeholder="Lập trình web" required></div>
+              <div class="form-group"><label>Điểm (0–10) *</label><input id="gd-score" type="number" min="0" max="10" step="0.1" placeholder="8.5" required></div>
+              <div class="form-group"><label>Học Kỳ</label><input id="gd-semester" placeholder="HK1 2024-2025"></div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">➕ Lưu Điểm</button>
+              <button type="reset" class="btn btn-outline">↩ Đặt Lại</button>
+            </div>
+          </form>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>ID</th><th>Họ Tên</th><th>Ngày Sinh</th><th>Giới Tính</th><th>SĐT</th><th>Lớp</th><th>Thao Tác</th></tr></thead>
-            <tbody id="sv-tbody"></tbody>
-          </table>
+        <div class="card">
+          <div class="card-header">
+            <div><div class="card-title">Danh Sách Điểm</div><div class="card-subtitle" id="gd-count">Đang tải...</div></div>
+            <select id="gd-filter-student" class="teacher-only-block" style="display:none;font-size:13px;" onchange="filterGrades()"><option value="">Tất cả sinh viên</option></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Sinh Viên</th><th>Môn Học</th><th>Điểm</th><th>Xếp Loại</th><th>Học Kỳ</th><th class="teacher-only-table" style="display:none;">Thao Tác</th></tr></thead>
+              <tbody id="gd-tbody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- CLASSES -->
-    <div class="page" id="page-classes">
-      <div class="card">
-        <div class="card-header"><div><div class="card-title">Thêm Lớp Học Mới</div></div></div>
-        <form id="addClassForm" onsubmit="addClass(event)">
-          <div class="form-grid">
-            <div class="form-group"><label>Tên Lớp *</label><input id="cls-name" placeholder="CNTT01" required></div>
-            <div class="form-group"><label>Khoa / Ngành</label><input id="cls-dept" placeholder="Công nghệ thông tin"></div>
-            <div class="form-group"><label>Giáo Viên Chủ Nhiệm</label><input id="cls-teacher" placeholder="TS. Nguyễn Văn B"></div>
+      <!-- SEARCH -->
+      <div class="page" id="page-search">
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Tìm Kiếm Sinh Viên</div><div class="card-subtitle">Tìm theo tên hoặc mã sinh viên</div></div></div>
+          <div style="display:flex;gap:12px;margin-bottom:20px;">
+            <div class="search-bar" style="max-width:100%;flex:1;"><input id="global-search" placeholder="Nhập tên hoặc mã sinh viên..." oninput="globalSearch()"></div>
           </div>
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">➕ Thêm Lớp</button>
-            <button type="reset" class="btn btn-outline">↩ Đặt Lại</button>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Họ Tên</th><th>Ngày Sinh</th><th>Giới Tính</th><th>Lớp</th><th>Điểm TB</th><th>Thao Tác</th></tr></thead>
+              <tbody id="search-tbody"><tr><td colspan="7"><div class="empty"><div class="empty-icon">🔍</div><p>Nhập từ khóa để tìm kiếm</p></div></td></tr></tbody>
+            </table>
           </div>
-        </form>
-      </div>
-      <div class="card">
-        <div class="card-header"><div><div class="card-title">Danh Sách Lớp Học</div><div class="card-subtitle" id="cls-count">Đang tải...</div></div></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>ID</th><th>Tên Lớp</th><th>Khoa / Ngành</th><th>GVCN</th><th>Sĩ Số</th><th>Thao Tác</th></tr></thead>
-            <tbody id="cls-tbody"></tbody>
-          </table>
         </div>
       </div>
-    </div>
 
-    <!-- GRADES -->
-    <div class="page" id="page-grades">
-      <div class="card">
-        <div class="card-header"><div><div class="card-title">Nhập Điểm Mới</div></div></div>
-        <form id="addGradeForm" onsubmit="addGrade(event)">
-          <div class="form-grid">
-            <div class="form-group"><label>Sinh Viên *</label><select id="gd-studentId" required><option value="">-- Chọn sinh viên --</option></select></div>
-            <div class="form-group"><label>Môn Học *</label><input id="gd-subject" placeholder="Lập trình web" required></div>
-            <div class="form-group"><label>Điểm (0–10) *</label><input id="gd-score" type="number" min="0" max="10" step="0.1" placeholder="8.5" required></div>
-            <div class="form-group"><label>Học Kỳ</label><input id="gd-semester" placeholder="HK1 2024-2025"></div>
-          </div>
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">➕ Lưu Điểm</button>
-            <button type="reset" class="btn btn-outline">↩ Đặt Lại</button>
-          </div>
-        </form>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div><div class="card-title">Danh Sách Điểm</div><div class="card-subtitle" id="gd-count">Đang tải...</div></div>
-          <select id="gd-filter-student" onchange="filterGrades()" style="font-size:13px;"><option value="">Tất cả sinh viên</option></select>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Sinh Viên</th><th>Môn Học</th><th>Điểm</th><th>Xếp Loại</th><th>Học Kỳ</th><th>Thao Tác</th></tr></thead>
-            <tbody id="gd-tbody"></tbody>
-          </table>
-        </div>
-      </div>
     </div>
-
-    <!-- SEARCH -->
-    <div class="page" id="page-search">
-      <div class="card">
-        <div class="card-header"><div><div class="card-title">Tìm Kiếm Sinh Viên</div><div class="card-subtitle">Tìm theo tên hoặc mã sinh viên</div></div></div>
-        <div style="display:flex;gap:12px;margin-bottom:20px;">
-          <div class="search-bar" style="max-width:100%;flex:1;"><input id="global-search" placeholder="Nhập tên hoặc mã sinh viên..." oninput="globalSearch()"></div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>ID</th><th>Họ Tên</th><th>Ngày Sinh</th><th>Giới Tính</th><th>Lớp</th><th>Điểm TB</th><th>Thao Tác</th></tr></thead>
-            <tbody id="search-tbody"><tr><td colspan="7"><div class="empty"><div class="empty-icon">🔍</div><p>Nhập từ khóa để tìm kiếm</p></div></td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
   </div>
 </div>
 
@@ -382,6 +444,12 @@
 <script>
   const API = 'http://localhost:3000';
   let allStudents = [], allClasses = [], allGrades = [];
+  let currentUser = null;
+  
+  // Auth Functions
+  function getAuthToken() { return localStorage.getItem('token'); }
+  function setAuthToken(token) { localStorage.setItem('token', token); }
+  function clearAuthToken() { localStorage.removeItem('token'); }
 
   const pageTitles = {
     dashboard:['Tổng Quan','Thống kê tổng thể hệ thống'],
@@ -414,32 +482,137 @@
   function closeModal(id){document.getElementById(id).classList.remove('open');}
 
   async function apiFetch(url,options={}){
+    const token = getAuthToken();
+    const headers = options.headers || {};
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+    
     try{
-      const res=await fetch(API+url,options);
-      const data=await res.json();
-      if(!res.ok)throw new Error((data.errors||[data.error]).join(', '));
+      const res = await fetch(API+url, { ...options, headers });
+      const data = await res.json();
+      
+      if(res.status === 401) {
+        handleAuthFailure();
+        throw new Error((data.errors||[data.error]).join(', '));
+      }
+      
+      if(!res.ok) throw new Error((data.errors||[data.error]).join(', '));
       return data;
-    }catch(e){toast(e.message||'Lỗi kết nối','error');throw e;}
+    } catch(e) {
+      if(e.message !== 'Chưa đăng nhập. Vui lòng cung cấp token.' && e.message !== 'Phiên đăng nhập không hợp lệ hoặc đã hết hạn.') {
+        toast(e.message||'Lỗi kết nối','error');
+      }
+      throw e;
+    }
+  }
+
+  function handleAuthFailure() {
+    clearAuthToken();
+    currentUser = null;
+    document.getElementById('app-container').style.display = 'none';
+    document.getElementById('login-page').style.display = 'flex';
+  }
+
+  async function handleLogin(e) {
+    e.preventDefault();
+    const btn = document.getElementById('login-btn');
+    btn.textContent = 'Đang đăng nhập...';
+    btn.disabled = true;
+    
+    try {
+      const body = {
+        username: document.getElementById('login-username').value.trim(),
+        password: document.getElementById('login-password').value
+      };
+      
+      const res = await fetch(`${API}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      
+      setAuthToken(data.token);
+      await checkAuth(); // Load the app
+      toast('Đăng nhập thành công', 'success');
+    } catch(e) {
+      toast(e.message, 'error');
+    } finally {
+      btn.textContent = 'Đăng Nhập';
+      btn.disabled = false;
+    }
+  }
+
+  async function handleLogout() {
+    try {
+      await apiFetch('/auth/logout', { method: 'POST' });
+    } catch (e) {
+      // Ignore errors on logout
+    }
+    handleAuthFailure();
+  }
+
+  async function checkAuth() {
+    const token = getAuthToken();
+    if (!token) return handleAuthFailure();
+    
+    try {
+      const data = await apiFetch('/auth/me');
+      currentUser = data.user;
+      
+      // Update UI
+      document.getElementById('user-display-name').textContent = currentUser.displayName;
+      document.getElementById('user-role-label').textContent = currentUser.role === 'teacher' ? 'Giáo viên' : 'Sinh viên';
+      
+      if (currentUser.role === 'teacher') {
+        document.body.classList.add('role-teacher');
+        document.body.classList.remove('role-student');
+      } else {
+        document.body.classList.add('role-student');
+        document.body.classList.remove('role-teacher');
+      }
+      
+      // Show App
+      document.getElementById('login-page').style.display = 'none';
+      document.getElementById('app-container').style.display = 'block';
+      
+      // Load data
+      await init();
+      showPage('dashboard');
+    } catch (e) {
+      // Auth failed, apiFetch will handle the UI reset
+    }
   }
 
   async function loadStudents(){
-    allStudents=await apiFetch('/students');
+    allStudents = await apiFetch('/students');
     renderStudentsTable(allStudents);
-    populateStudentSelects();
+    if (currentUser && currentUser.role === 'teacher') {
+       populateStudentSelects();
+    }
   }
   async function loadClasses(){
-    allClasses=await apiFetch('/classes');
-    renderClassesTable(allClasses);
-    populateClassSelects();
+    allClasses = await apiFetch('/classes');
+    if (currentUser && currentUser.role === 'teacher') {
+       renderClassesTable(allClasses);
+       populateClassSelects();
+    }
   }
   async function loadGrades(){
-    allGrades=await apiFetch('/grades');
-    renderGradesTable(allGrades);
+    allGrades = await apiFetch('/grades');
+    if (currentUser && currentUser.role === 'teacher') {
+      renderGradesTable(allGrades);
+    }
   }
   async function loadSummary(){
     const data=await apiFetch('/summary');
     document.getElementById('dash-students').textContent=data.totalStudents;
-    document.getElementById('dash-classes').textContent=data.totalClasses;
+    
+    if (currentUser && currentUser.role === 'teacher') {
+      document.getElementById('dash-classes').textContent=data.totalClasses;
+    }
+    
     document.getElementById('dash-avg').textContent=data.schoolAverage!==null?data.schoolAverage.toFixed(2):'N/A';
     const ac=data.academicClassification||{};
     document.getElementById('dash-gioi').textContent=ac['Giỏi']||0;
@@ -459,7 +632,7 @@
   }
 
   async function refreshAll(){
-    await Promise.all([loadStudents(),loadClasses(),loadGrades(),loadSummary()]);
+    await Promise.all([loadClasses(), loadStudents(), loadGrades(), loadSummary()]);
     toast('Đã làm mới dữ liệu','success');
   }
 
@@ -488,6 +661,9 @@
     const tbody=document.getElementById('sv-tbody');
     document.getElementById('sv-count').textContent=`${data.length} sinh viên`;
     if(!data.length){tbody.innerHTML=`<tr><td colspan="7"><div class="empty"><div class="empty-icon">👤</div><p>Chưa có sinh viên nào</p></div></td></tr>`;return;}
+    
+    const isTeacher = currentUser && currentUser.role === 'teacher';
+    
     tbody.innerHTML=data.map(s=>`
       <tr>
         <td><span class="badge badge-gray">${s.id}</span></td>
@@ -497,9 +673,9 @@
         <td>${s.phone||'–'}</td>
         <td>${getClassName(s.classId)}</td>
         <td><div class="table-actions">
-          <button class="btn btn-primary btn-sm" onclick="viewTranscript('${s.id}')">📋</button>
-          <button class="btn btn-warning btn-sm" onclick="openEditStudent('${s.id}')">✏️</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">🗑</button>
+          <button class="btn btn-primary btn-sm" onclick="viewTranscript('${s.id}')">📋 ${!isTeacher ? 'Bảng Điểm' : ''}</button>
+          ${isTeacher ? `<button class="btn btn-warning btn-sm" onclick="openEditStudent('${s.id}')">✏️</button>
+                         <button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">🗑</button>` : ''}
         </div></td>
       </tr>`).join('');
   }
@@ -571,7 +747,11 @@
   async function viewTranscript(id){
     const data=await apiFetch(`/students/${id}/transcript`);
     const cls=allClasses.find(c=>c.id===data.classId);
-    const grades=allGrades.filter(g=>g.studentId===id);
+    
+    // API returns grades with transcript, or we can fetch them if teacher
+    // But backend /students/:id/transcript includes `grades` array
+    const grades = data.grades || [];
+    
     const clsLabel=(score)=>{
       if(score===null||score===undefined)return'<span class="badge badge-gray">N/A</span>';
       if(score>=8)return'<span class="badge badge-green">Giỏi</span>';
@@ -615,6 +795,9 @@
     const tbody=document.getElementById('cls-tbody');
     document.getElementById('cls-count').textContent=`${data.length} lớp học`;
     if(!data.length){tbody.innerHTML=`<tr><td colspan="6"><div class="empty"><div class="empty-icon">🏫</div><p>Chưa có lớp học nào</p></div></td></tr>`;return;}
+    
+    const isTeacher = currentUser && currentUser.role === 'teacher';
+    
     tbody.innerHTML=data.map(c=>{
       const count=allStudents.filter(s=>s.classId===c.id).length;
       return`<tr>
@@ -623,10 +806,11 @@
         <td>${c.department||'–'}</td>
         <td>${c.teacher||'–'}</td>
         <td><span class="badge badge-blue">${count} SV</span></td>
-        <td><div class="table-actions">
+        ${isTeacher ? `
+        <td class="teacher-only-table"><div class="table-actions">
           <button class="btn btn-warning btn-sm" onclick="openEditClass('${c.id}')">✏️</button>
           <button class="btn btn-danger btn-sm" onclick="deleteClass('${c.id}')">🗑</button>
-        </div></td>
+        </div></td>` : ''}
       </tr>`;}).join('');
   }
 
@@ -679,6 +863,9 @@
     const tbody=document.getElementById('gd-tbody');
     document.getElementById('gd-count').textContent=`${data.length} bản ghi điểm`;
     if(!data.length){tbody.innerHTML=`<tr><td colspan="6"><div class="empty"><div class="empty-icon">📝</div><p>Chưa có điểm nào</p></div></td></tr>`;return;}
+    
+    const isTeacher = currentUser && currentUser.role === 'teacher';
+    
     tbody.innerHTML=data.map(g=>{
       const sv=allStudents.find(s=>s.id===g.studentId);
       return`<tr>
@@ -687,10 +874,10 @@
         <td><div class="score-bar"><div class="score-track" style="width:80px;"><div class="score-fill" style="width:${g.score*10}%;background:${scoreColor(g.score)}"></div></div><strong style="color:${scoreColor(g.score)}">${g.score}</strong></div></td>
         <td>${scoreClassLabel(g.score)}</td>
         <td>${g.semester||'–'}</td>
-        <td><div class="table-actions">
+        ${isTeacher ? `<td class="teacher-only-table"><div class="table-actions">
           <button class="btn btn-warning btn-sm" onclick="openEditGrade('${g.id}')">✏️</button>
           <button class="btn btn-danger btn-sm" onclick="deleteGrade('${g.id}')">🗑</button>
-        </div></td>
+        </div></td>` : ''}
       </tr>`;}).join('');
   }
 
@@ -775,10 +962,24 @@
         tbody.innerHTML=`<tr><td colspan="7"><div class="empty"><div class="empty-icon">😕</div><p>Không tìm thấy kết quả nào</p></div></td></tr>`;
         return;
       }
-      tbody.innerHTML=data.map(s=>{
-        const grades=allGrades.filter(g=>g.studentId===s.id);
-        const avg=grades.length?(grades.reduce((a,g)=>a+g.score,0)/grades.length).toFixed(2):null;
-        return`<tr>
+      
+      const isTeacher = currentUser && currentUser.role === 'teacher';
+      
+      // If student, API already filters. If teacher, we need allGrades to calculate average.
+      // Actually /students/:id/transcript can get average, but here we calculate manually.
+      // Wait, allGrades is only loaded for teachers. For students, we should use the transcript API or just not show average.
+      // Let's just fetch transcript for each result to get the average to be safe and clean.
+      
+      let html = '';
+      for (const s of data) {
+        // Fetch stats if needed
+        let avg = null;
+        try {
+          const t = await apiFetch(`/students/${s.id}/transcript`);
+          avg = t.average;
+        } catch(e) {}
+        
+        html += `<tr>
           <td><span class="badge badge-gray">${s.id}</span></td>
           <td><strong>${s.fullName}</strong></td>
           <td>${s.dob||'–'}</td>
@@ -788,17 +989,24 @@
           <td><div class="table-actions">
             <button class="btn btn-primary btn-sm" onclick="viewTranscript('${s.id}')">📋 Bảng điểm</button>
           </div></td>
-        </tr>`;}).join('');
+        </tr>`;
+      }
+      tbody.innerHTML = html;
     },300);
   }
 
   async function init(){
-    await loadClasses();
-    await loadStudents();
-    await loadGrades();
-    await loadSummary();
+    // Only load these if we are authenticated
+    if (getAuthToken()) {
+      await loadClasses(); // Must load first for getClassName
+      await loadStudents();
+      await loadGrades();
+      await loadSummary();
+    }
   }
-  init();
+  
+  // Start the app
+  checkAuth();
 </script>
 </body>
 </html>

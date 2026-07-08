@@ -2,18 +2,27 @@ const express = require('express');
 const router = express.Router();
 const store = require('../data/store');
 const { validateGrade } = require('../utils/validate');
+const { requireAuth } = require('../middleware/auth');
 
 // GET /grades  (supports optional ?studentId= filter)
-router.get('/', (req, res) => {
-  const { studentId } = req.query;
-  const result = studentId
-    ? store.grades.filter((g) => g.studentId === studentId)
-    : store.grades;
+router.get('/', requireAuth(), (req, res) => {
+  let result = store.grades;
+  
+  if (req.session.role === 'student') {
+    // Sinh viên chỉ thấy điểm của chính mình
+    result = result.filter(g => g.studentId === req.session.studentId);
+  } else {
+    const { studentId } = req.query;
+    if (studentId) {
+      result = result.filter((g) => g.studentId === studentId);
+    }
+  }
+  
   res.json(result);
 });
 
 // POST /grades
-router.post('/', (req, res) => {
+router.post('/', requireAuth(['teacher']), (req, res) => {
   const errors = validateGrade(req.body);
   if (errors.length) return res.status(400).json({ errors });
 
@@ -33,7 +42,7 @@ router.post('/', (req, res) => {
 });
 
 // PUT /grades/:id
-router.put('/:id', (req, res) => {
+router.put('/:id', requireAuth(['teacher']), (req, res) => {
   const index = store.grades.findIndex((g) => g.id === req.params.id);
   if (index === -1) return res.status(404).json({ error: 'Không tìm thấy điểm.' });
 
@@ -47,7 +56,7 @@ router.put('/:id', (req, res) => {
 });
 
 // DELETE /grades/:id
-router.delete('/:id', (req, res) => {
+router.delete('/:id', requireAuth(['teacher']), (req, res) => {
   const exists = store.grades.some((g) => g.id === req.params.id);
   if (!exists) return res.status(404).json({ error: 'Không tìm thấy điểm.' });
 

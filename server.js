@@ -7,6 +7,7 @@ const classesRouter = require('./routes/classes');
 const gradesRouter = require('./routes/grades');
 const searchRouter = require('./routes/search');
 const summaryRouter = require('./routes/summary');
+const authRouter = require('./routes/auth');
 
 const app = express();
 app.use(cors());
@@ -25,6 +26,7 @@ app.get('/', (req, res) => {
   });
 });
 
+app.use('/auth', authRouter);
 app.use('/students', studentsRouter);
 app.use('/classes', classesRouter);
 app.use('/grades', gradesRouter);

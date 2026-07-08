@@ -2,9 +2,10 @@ const express = require('express');
 const router = express.Router();
 const store = require('../data/store');
 const { computeStudentStats, classify } = require('../utils/gpa');
+const { requireAuth } = require('../middleware/auth');
 
 // GET /summary -> tổng số sinh viên, số lượng theo lớp, xếp loại học lực toàn trường
-router.get('/', (req, res) => {
+router.get('/', requireAuth(), (req, res) => {
   const byClass = store.students.reduce((acc, s) => {
     const cls = store.classes.find((c) => c.id === s.classId);
     const label = cls ? cls.name : 'Chưa xếp lớp';
