@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
+    /* ── Theme tokens ─────────────────────────────────── */
+    :root[data-theme="dark"] {
       --primary: #6366f1;
       --primary-dark: #4f46e5;
       --primary-light: #818cf8;
@@ -18,40 +19,81 @@
       --danger: #ef4444;
       --bg: #0f0f1a;
       --bg-card: #1a1a2e;
+      --bg-input: rgba(255,255,255,.05);
       --border: rgba(255,255,255,0.08);
       --text: #e2e8f0;
       --text-muted: #94a3b8;
       --glass: rgba(255,255,255,0.04);
       --glass-border: rgba(255,255,255,0.1);
-      --radius: 16px;
       --shadow: 0 8px 32px rgba(0,0,0,0.4);
+      --topbar-bg: rgba(26,26,46,.85);
+      --tbody-hover: rgba(255,255,255,.03);
+      --thead-bg: rgba(255,255,255,.04);
+      --scroll-thumb: rgba(255,255,255,.12);
+      --scroll-thumb-hover: rgba(255,255,255,.22);
+      --gradient-bg1: rgba(99,102,241,.15);
+      --gradient-bg2: rgba(6,182,212,.10);
     }
+    :root[data-theme="light"] {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #4f46e5;
+      --secondary: #0891b2;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-input: rgba(0,0,0,.04);
+      --border: rgba(0,0,0,0.09);
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --glass: rgba(0,0,0,.03);
+      --glass-border: rgba(0,0,0,.08);
+      --shadow: 0 4px 24px rgba(0,0,0,.08);
+      --topbar-bg: rgba(255,255,255,.9);
+      --tbody-hover: rgba(0,0,0,.02);
+      --thead-bg: rgba(0,0,0,.03);
+      --scroll-thumb: rgba(0,0,0,.15);
+      --scroll-thumb-hover: rgba(0,0,0,.25);
+      --gradient-bg1: rgba(99,102,241,.07);
+      --gradient-bg2: rgba(6,182,212,.05);
+    }
+
+    /* ── Base ─────────────────────────────────────────── */
     * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; transition:background .25s,color .25s; }
     body::before {
       content:''; position:fixed; inset:0;
-      background: radial-gradient(ellipse 80% 50% at 20% 20%,rgba(99,102,241,.15) 0%,transparent 60%),
-                  radial-gradient(ellipse 60% 40% at 80% 80%,rgba(6,182,212,.1) 0%,transparent 60%);
-      pointer-events:none; z-index:0;
+      background: radial-gradient(ellipse 80% 50% at 20% 20%,var(--gradient-bg1) 0%,transparent 60%),
+                  radial-gradient(ellipse 60% 40% at 80% 80%,var(--gradient-bg2) 0%,transparent 60%);
+      pointer-events:none; z-index:0; transition:background .25s;
     }
-    
-    /* Login Page */
-    #login-page { position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; background:var(--bg); }
-    .login-box { background:var(--bg-card); border:1px solid var(--border); border-radius:24px; padding:40px; width:100%; max-width:400px; box-shadow:var(--shadow); text-align:center; }
+
+    /* ── Login ────────────────────────────────────────── */
+    #login-page { position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; background:var(--bg); transition:background .25s; }
+    .login-box { background:var(--bg-card); border:1px solid var(--border); border-radius:24px; padding:40px; width:100%; max-width:420px; box-shadow:var(--shadow); text-align:center; }
     .login-logo { margin-bottom:24px; }
     .login-logo .logo-icon { width:64px; height:64px; font-size:32px; margin:0 auto 16px; }
     .login-logo h2 { font-size:24px; }
+    .login-logo p { font-size:13px; color:var(--text-muted); margin-top:4px; }
     .login-box input { width:100%; margin-bottom:16px; padding:12px 16px; }
     .login-box .btn { width:100%; justify-content:center; padding:12px; font-size:15px; }
-    .demo-creds { margin-top:24px; padding-top:24px; border-top:1px solid var(--border); text-align:left; font-size:12px; color:var(--text-muted); }
-    .demo-creds p { margin-bottom:8px; }
-    
+    .demo-creds { margin-top:20px; padding-top:20px; border-top:1px solid var(--border); text-align:left; font-size:12px; color:var(--text-muted); }
+    .demo-creds p { margin-bottom:6px; }
+    .demo-creds code { background:var(--bg-input); border:1px solid var(--border); border-radius:4px; padding:1px 6px; font-size:11px; color:var(--primary-light); }
+    .demo-btn-row { display:flex; gap:8px; margin-top:12px; }
+    .demo-btn-row button { flex:1; padding:8px; font-size:12px; border-radius:8px; border:1px solid var(--border); background:var(--bg-input); color:var(--text); cursor:pointer; transition:all .2s; font-family:'Inter',sans-serif; }
+    .demo-btn-row button:hover { background:var(--primary); color:white; border-color:var(--primary); }
+    .login-theme-btn { position:absolute; top:16px; right:16px; }
+
+    /* ── App shell ────────────────────────────────────── */
     #app-container { display:none; }
-    
     .sidebar {
       position:fixed; top:0; left:0; width:240px; height:100vh;
       background:var(--bg-card); border-right:1px solid var(--border);
       display:flex; flex-direction:column; z-index:100; padding:24px 0;
+      transition:background .25s,border-color .25s;
     }
     .sidebar-logo { display:flex; align-items:center; gap:12px; padding:0 20px 24px; border-bottom:1px solid var(--border); margin-bottom:12px; }
     .logo-icon { width:40px; height:40px; background:linear-gradient(135deg,var(--primary),var(--secondary)); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px; }
@@ -59,52 +101,56 @@
     .logo-text span { color:var(--primary-light); display:block; font-size:11px; font-weight:400; }
     .nav-item { display:flex; align-items:center; gap:12px; padding:12px 20px; margin:2px 8px; border-radius:10px; cursor:pointer; transition:all .2s; font-size:14px; font-weight:500; color:var(--text-muted); }
     .nav-item:hover { background:var(--glass); color:var(--text); }
-    .nav-item.active { background:linear-gradient(135deg,rgba(99,102,241,.25),rgba(6,182,212,.1)); color:var(--primary-light); border:1px solid rgba(99,102,241,.3); }
+    .nav-item.active { background:linear-gradient(135deg,rgba(99,102,241,.18),rgba(6,182,212,.08)); color:var(--primary); border:1px solid rgba(99,102,241,.25); }
     .nav-item .nav-icon { font-size:18px; width:22px; text-align:center; }
-    
     .user-profile { margin-top:auto; padding:20px; border-top:1px solid var(--border); display:flex; align-items:center; gap:12px; }
-    .avatar { width:36px; height:36px; background:var(--glass); border-radius:50%; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); }
+    .avatar { width:36px; height:36px; background:linear-gradient(135deg,var(--primary),var(--secondary)); border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid rgba(99,102,241,.3); font-size:14px; color:white; font-weight:700; }
     .user-info { flex:1; overflow:hidden; }
     .user-name { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .user-role { font-size:11px; color:var(--text-muted); }
-    .btn-logout { background:none; border:none; color:var(--text-muted); cursor:pointer; padding:4px; border-radius:4px; }
+    .btn-logout { background:none; border:none; color:var(--text-muted); cursor:pointer; padding:4px; border-radius:4px; transition:all .2s; font-size:16px; }
     .btn-logout:hover { color:var(--danger); background:rgba(239,68,68,0.1); }
-    
+
+    /* ── Main content ─────────────────────────────────── */
     .main { margin-left:240px; min-height:100vh; position:relative; z-index:1; }
-    .topbar { background:rgba(26,26,46,.8); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:16px 32px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:50; }
+    .topbar { background:var(--topbar-bg); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:16px 32px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:50; transition:background .25s,border-color .25s; }
     .topbar h1 { font-size:20px; font-weight:700; }
     .topbar-subtitle { font-size:13px; color:var(--text-muted); }
-    .topbar-right { display:flex; align-items:center; gap:12px; }
-    .btn-icon { width:38px; height:38px; border:1px solid var(--border); background:var(--glass); border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:16px; transition:all .2s; }
-    .btn-icon:hover { background:var(--glass-border); }
+    .topbar-right { display:flex; align-items:center; gap:10px; }
+    .btn-icon { width:38px; height:38px; border:1px solid var(--border); background:var(--bg-card); border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:16px; transition:all .2s; color:var(--text-muted); }
+    .btn-icon:hover { background:var(--glass-border); color:var(--text); }
     .content { padding:32px; }
     .page { display:none; }
     .page.active { display:block; }
+
+    /* ── Stats ────────────────────────────────────────── */
     .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; margin-bottom:32px; }
-    .stat-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:24px; position:relative; overflow:hidden; transition:transform .2s,box-shadow .2s; }
+    .stat-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius,16px); padding:24px; position:relative; overflow:hidden; transition:transform .2s,box-shadow .2s,background .25s; }
     .stat-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
-    .stat-card::before { content:''; position:absolute; top:0; right:0; width:80px; height:80px; border-radius:50%; opacity:.1; transform:translate(20px,-20px); }
+    .stat-card::before { content:''; position:absolute; top:0; right:0; width:80px; height:80px; border-radius:50%; opacity:.15; transform:translate(20px,-20px); }
     .stat-card.blue::before { background:var(--primary); }
     .stat-card.cyan::before { background:var(--secondary); }
     .stat-card.green::before { background:var(--success); }
     .stat-card.orange::before { background:var(--warning); }
     .stat-icon { font-size:24px; margin-bottom:12px; display:block; }
     .stat-value { font-size:32px; font-weight:700; line-height:1; margin-bottom:4px; }
-    .stat-card.blue .stat-value { color:var(--primary-light); }
+    .stat-card.blue .stat-value { color:var(--primary); }
     .stat-card.cyan .stat-value { color:var(--secondary); }
     .stat-card.green .stat-value { color:var(--success); }
     .stat-card.orange .stat-value { color:var(--warning); }
     .stat-label { font-size:13px; color:var(--text-muted); }
-    .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:24px; margin-bottom:24px; }
-    .card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+
+    /* ── Cards & Forms ────────────────────────────────── */
+    .card { background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:24px; transition:background .25s,border-color .25s; }
+    .card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:10px; }
     .card-title { font-size:16px; font-weight:600; }
     .card-subtitle { font-size:13px; color:var(--text-muted); margin-top:2px; }
     .btn { display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border:none; border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; transition:all .2s; font-family:'Inter',sans-serif; }
-    .btn-primary { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:white; box-shadow:0 4px 15px rgba(99,102,241,.35); }
+    .btn-primary { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:white; box-shadow:0 4px 15px rgba(99,102,241,.3); }
     .btn-primary:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(99,102,241,.45); }
-    .btn-success { background:linear-gradient(135deg,var(--success),#059669); color:white; box-shadow:0 4px 15px rgba(16,185,129,.3); }
-    .btn-danger { background:linear-gradient(135deg,var(--danger),#dc2626); color:white; box-shadow:0 4px 15px rgba(239,68,68,.3); }
-    .btn-warning { background:linear-gradient(135deg,var(--warning),#d97706); color:white; box-shadow:0 4px 15px rgba(245,158,11,.3); }
+    .btn-success { background:linear-gradient(135deg,var(--success),#059669); color:white; box-shadow:0 4px 15px rgba(16,185,129,.25); }
+    .btn-danger { background:linear-gradient(135deg,var(--danger),#dc2626); color:white; box-shadow:0 4px 15px rgba(239,68,68,.25); }
+    .btn-warning { background:linear-gradient(135deg,var(--warning),#d97706); color:white; box-shadow:0 4px 15px rgba(245,158,11,.25); }
     .btn-outline { background:transparent; border:1px solid var(--border); color:var(--text-muted); }
     .btn-outline:hover { background:var(--glass); color:var(--text); }
     .btn-sm { padding:6px 12px; font-size:12px; border-radius:8px; }
@@ -112,37 +158,45 @@
     .form-group { display:flex; flex-direction:column; gap:6px; }
     .form-group.full { grid-column:1/-1; }
     label { font-size:12px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:.5px; }
-    input,select,textarea { background:rgba(255,255,255,.05); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-size:14px; font-family:'Inter',sans-serif; transition:all .2s; outline:none; }
-    input:focus,select:focus,textarea:focus { border-color:var(--primary); background:rgba(99,102,241,.08); box-shadow:0 0 0 3px rgba(99,102,241,.15); }
-    select option { background:var(--bg-card); }
+    input,select,textarea { background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:10px 14px; color:var(--text); font-size:14px; font-family:'Inter',sans-serif; transition:all .2s; outline:none; }
+    input:focus,select:focus,textarea:focus { border-color:var(--primary); background:rgba(99,102,241,.06); box-shadow:0 0 0 3px rgba(99,102,241,.12); }
+    select option { background:var(--bg-card); color:var(--text); }
     input::placeholder,textarea::placeholder { color:var(--text-muted); }
     .form-actions { display:flex; gap:10px; margin-top:8px; }
+
+    /* ── Table ────────────────────────────────────────── */
     .search-bar { position:relative; flex:1; max-width:400px; }
     .search-bar input { width:100%; padding-left:40px; }
     .search-bar::before { content:'🔍'; position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:14px; z-index:1; }
     .table-wrap { overflow-x:auto; border-radius:12px; }
     table { width:100%; border-collapse:collapse; font-size:14px; }
-    thead tr { background:rgba(255,255,255,.04); }
+    thead tr { background:var(--thead-bg); }
     th { padding:12px 16px; text-align:left; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:var(--text-muted); border-bottom:1px solid var(--border); white-space:nowrap; }
-    td { padding:14px 16px; border-bottom:1px solid rgba(255,255,255,.04); vertical-align:middle; }
+    td { padding:14px 16px; border-bottom:1px solid var(--border); vertical-align:middle; transition:background .15s; }
     tbody tr { transition:background .15s; }
-    tbody tr:hover { background:rgba(255,255,255,.03); }
+    tbody tr:hover { background:var(--tbody-hover); }
     tbody tr:last-child td { border-bottom:none; }
     .table-actions { display:flex; gap:6px; }
+
+    /* ── Badges ───────────────────────────────────────── */
     .badge { display:inline-flex; align-items:center; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600; }
-    .badge-blue { background:rgba(99,102,241,.2); color:var(--primary-light); }
-    .badge-green { background:rgba(16,185,129,.2); color:var(--success); }
-    .badge-orange { background:rgba(245,158,11,.2); color:var(--warning); }
-    .badge-red { background:rgba(239,68,68,.2); color:var(--danger); }
-    .badge-gray { background:rgba(148,163,184,.15); color:var(--text-muted); }
-    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.7); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; z-index:1000; opacity:0; pointer-events:none; transition:opacity .2s; }
+    .badge-blue { background:rgba(99,102,241,.15); color:var(--primary); }
+    .badge-green { background:rgba(16,185,129,.15); color:var(--success); }
+    .badge-orange { background:rgba(245,158,11,.15); color:var(--warning); }
+    .badge-red { background:rgba(239,68,68,.15); color:var(--danger); }
+    .badge-gray { background:rgba(148,163,184,.12); color:var(--text-muted); }
+
+    /* ── Modals ───────────────────────────────────────── */
+    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.55); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; z-index:1000; opacity:0; pointer-events:none; transition:opacity .2s; }
     .modal-overlay.open { opacity:1; pointer-events:all; }
-    .modal { background:var(--bg-card); border:1px solid var(--border); border-radius:20px; width:90%; max-width:560px; max-height:90vh; overflow-y:auto; padding:28px; transform:scale(.9); transition:transform .2s; }
+    .modal { background:var(--bg-card); border:1px solid var(--border); border-radius:20px; width:90%; max-width:560px; max-height:90vh; overflow-y:auto; padding:28px; transform:scale(.92); transition:transform .22s,background .25s; }
     .modal-overlay.open .modal { transform:scale(1); }
     .modal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
     .modal-title { font-size:18px; font-weight:700; }
     .modal-close { width:32px; height:32px; border:1px solid var(--border); background:var(--glass); border-radius:8px; cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; color:var(--text-muted); transition:all .2s; }
-    .modal-close:hover { background:rgba(239,68,68,.2); color:var(--danger); }
+    .modal-close:hover { background:rgba(239,68,68,.15); color:var(--danger); }
+
+    /* ── Toast ────────────────────────────────────────── */
     #toast-container { position:fixed; bottom:24px; right:24px; z-index:9999; display:flex; flex-direction:column; gap:10px; }
     .toast { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:14px 18px; display:flex; align-items:center; gap:10px; font-size:14px; font-weight:500; box-shadow:var(--shadow); min-width:280px; animation:slideIn .3s ease; }
     .toast.success { border-left:3px solid var(--success); }
@@ -150,14 +204,16 @@
     .toast.info { border-left:3px solid var(--primary); }
     @keyframes slideIn { from{transform:translateX(100%);opacity:0} to{transform:translateX(0);opacity:1} }
     @keyframes slideOut { to{transform:translateX(120%);opacity:0} }
+
+    /* ── Misc ─────────────────────────────────────────── */
     .empty { text-align:center; padding:60px 20px; color:var(--text-muted); }
     .empty-icon { font-size:48px; margin-bottom:12px; opacity:.5; }
     .empty p { font-size:14px; }
     .score-bar { display:flex; align-items:center; gap:8px; }
-    .score-track { flex:1; height:6px; background:rgba(255,255,255,.08); border-radius:3px; overflow:hidden; }
+    .score-track { flex:1; height:6px; background:var(--bg-input); border-radius:3px; overflow:hidden; }
     .score-fill { height:100%; border-radius:3px; transition:width .3s; }
-    .class-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; }
-    .class-item { background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center; }
+    .class-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; }
+    .class-item { background:var(--glass); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center; }
     .class-item .val { font-size:28px; font-weight:700; }
     .class-item .lbl { font-size:12px; color:var(--text-muted); margin-top:4px; }
     .transcript-header { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
@@ -167,10 +223,14 @@
     .divider { border:none; border-top:1px solid var(--border); margin:20px 0; }
     ::-webkit-scrollbar { width:6px; height:6px; }
     ::-webkit-scrollbar-track { background:transparent; }
-    ::-webkit-scrollbar-thumb { background:rgba(255,255,255,.12); border-radius:3px; }
-    ::-webkit-scrollbar-thumb:hover { background:rgba(255,255,255,.2); }
-    
-    /* Role specific CSS classes */
+    ::-webkit-scrollbar-thumb { background:var(--scroll-thumb); border-radius:3px; }
+    ::-webkit-scrollbar-thumb:hover { background:var(--scroll-thumb-hover); }
+
+    /* Theme toggle button */
+    .theme-toggle { width:38px; height:38px; border:1px solid var(--border); background:var(--bg-card); border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:17px; transition:all .2s; }
+    .theme-toggle:hover { background:var(--glass-border); }
+
+    /* ── Role-based visibility ────────────────────────── */
     .teacher-only { display: none !important; }
     body.role-teacher .teacher-only { display: flex !important; }
     body.role-teacher .teacher-only-block { display: block !important; }
@@ -182,21 +242,27 @@
 
 <!-- Login Page -->
 <div id="login-page">
-  <div class="login-box">
+  <div class="login-box" style="position:relative;">
+    <button class="theme-toggle login-theme-btn" onclick="toggleTheme()" title="Chuyển chế độ sáng/tối" id="login-theme-btn">🌙</button>
     <div class="login-logo">
-      <div class="logo-icon">🎓</div>
-      <h2>Đăng Nhập</h2>
+      <div class="logo-icon" style="width:64px;height:64px;font-size:32px;margin:0 auto 16px;">🎓</div>
+      <h2>Quản Lý Sinh Viên</h2>
+      <p>Đăng nhập để tiếp tục</p>
     </div>
     <form id="loginForm" onsubmit="handleLogin(event)">
       <input type="text" id="login-username" placeholder="Tên đăng nhập" required>
       <input type="password" id="login-password" placeholder="Mật khẩu" required>
-      <button type="submit" class="btn btn-primary" id="login-btn">Đăng Nhập</button>
+      <button type="submit" class="btn btn-primary" id="login-btn">🔐 Đăng Nhập</button>
     </form>
-    
+
     <div class="demo-creds">
-      <p><strong>Tài khoản Demo:</strong></p>
-      <p>👨‍🏫 Giáo viên: <code>giaovien</code> / <code>123456</code></p>
-      <p>👨‍🎓 Sinh viên: <code>sinhvien01</code> / <code>123456</code></p>
+      <p><strong>Tài khoản Demo — nhấn để điền tự động:</strong></p>
+      <div class="demo-btn-row">
+        <button onclick="fillDemo('giaovien','123456')">👨‍🏫 Giáo viên 1</button>
+        <button onclick="fillDemo('giaovien2','123456')">👨‍🏫 Giáo viên 2</button>
+        <button onclick="fillDemo('sinhvien01','123456')">👨‍🎓 Sinh viên</button>
+      </div>
+      <p style="margin-top:10px;">Mật khẩu tất cả: <code>123456</code></p>
     </div>
   </div>
 </div>
@@ -209,15 +275,14 @@
       <div class="logo-text">Quản Lý <span>Sinh Viên</span></div>
     </div>
     <nav>
-      <div class="nav-item active" id="nav-dashboard" onclick="showPage('dashboard')"><span class="nav-icon">📊</span> Tổng Quan</div>
+      <div class="nav-item active teacher-only" id="nav-dashboard" onclick="showPage('dashboard')"><span class="nav-icon">📊</span> Tổng Quan</div>
       <div class="nav-item" id="nav-students" onclick="showPage('students')"><span class="nav-icon">👤</span> Sinh Viên</div>
       <div class="nav-item teacher-only" id="nav-classes" onclick="showPage('classes')"><span class="nav-icon">🏫</span> Lớp Học</div>
       <div class="nav-item teacher-only" id="nav-grades" onclick="showPage('grades')"><span class="nav-icon">📝</span> Điểm Số</div>
-      <div class="nav-item" id="nav-search" onclick="showPage('search')"><span class="nav-icon">🔍</span> Tìm Kiếm</div>
+      <div class="nav-item teacher-only" id="nav-search" onclick="showPage('search')"><span class="nav-icon">🔍</span> Tìm Kiếm</div>
     </nav>
-    
     <div class="user-profile">
-      <div class="avatar" id="user-avatar">👤</div>
+      <div class="avatar" id="user-avatar">?</div>
       <div class="user-info">
         <div class="user-name" id="user-display-name">Người dùng</div>
         <div class="user-role" id="user-role-label">Role</div>
@@ -233,7 +298,8 @@
         <div class="topbar-subtitle" id="page-subtitle">Thống kê tổng thể hệ thống</div>
       </div>
       <div class="topbar-right">
-        <button class="btn-icon" onclick="refreshAll()" title="Làm mới">🔄</button>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ sáng/tối" id="topbar-theme-btn">🌙</button>
+        <button class="btn-icon" onclick="refreshAll()" title="Làm mới dữ liệu">🔄</button>
       </div>
     </div>
 
@@ -246,7 +312,7 @@
           <div class="stat-card green"><span class="stat-icon">⭐</span><div class="stat-value" id="dash-avg">–</div><div class="stat-label">Điểm TB Hệ Thống</div></div>
           <div class="stat-card orange"><span class="stat-icon">🏆</span><div class="stat-value" id="dash-gioi">–</div><div class="stat-label">Sinh Viên Giỏi</div></div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;flex-wrap:wrap;">
           <div class="card">
             <div class="card-header"><div><div class="card-title">Xếp Loại Học Lực</div><div class="card-subtitle">Phân bổ theo kết quả học tập</div></div></div>
             <div id="dash-classification" class="class-grid"></div>
@@ -353,7 +419,7 @@
       <!-- SEARCH -->
       <div class="page" id="page-search">
         <div class="card">
-          <div class="card-header"><div><div class="card-title">Tìm Kiếm Sinh Viên</div><div class="card-subtitle">Tìm theo tên hoặc mã sinh viên</div></div></div>
+          <div class="card-header"><div><div class="card-title">Tìm Kiếm Sinh Viên</div><div class="card-subtitle">Tìm theo tên, mã sinh viên hoặc SĐT</div></div></div>
           <div style="display:flex;gap:12px;margin-bottom:20px;">
             <div class="search-bar" style="max-width:100%;flex:1;"><input id="global-search" placeholder="Nhập tên hoặc mã sinh viên..." oninput="globalSearch()"></div>
           </div>
@@ -442,324 +508,587 @@
 <div id="toast-container"></div>
 
 <script>
-  const API = 'http://localhost:3000';
-  let allStudents = [], allClasses = [], allGrades = [];
-  let currentUser = null;
-  
-  // Auth Functions
-  function getAuthToken() { return localStorage.getItem('token'); }
-  function setAuthToken(token) { localStorage.setItem('token', token); }
-  function clearAuthToken() { localStorage.removeItem('token'); }
+// ════════════════════════════════════════════════════════════════════════════
+//  LOCAL DATA ENGINE  —  replaces all server fetch() calls
+//  Data is persisted in localStorage under key "qlhh_store"
+// ════════════════════════════════════════════════════════════════════════════
 
-  const pageTitles = {
-    dashboard:['Tổng Quan','Thống kê tổng thể hệ thống'],
-    students: ['Sinh Viên','Quản lý danh sách sinh viên'],
-    classes:  ['Lớp Học','Quản lý các lớp học'],
-    grades:   ['Điểm Số','Nhập và quản lý điểm số'],
-    search:   ['Tìm Kiếm','Tìm kiếm sinh viên trong hệ thống'],
-  };
+const STORE_KEY = 'qlhh_store';
 
-  function showPage(name) {
-    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-    document.getElementById('page-'+name).classList.add('active');
-    document.getElementById('nav-'+name).classList.add('active');
-    const [t,s]=pageTitles[name];
-    document.getElementById('page-title').textContent=t;
-    document.getElementById('page-subtitle').textContent=s;
-  }
+// ── Demo seed data ──────────────────────────────────────────────────────────
+const SEED_DATA = {
+  classes: [
+    { id: 'cls1', name: 'CNTT01', department: 'Công nghệ thông tin', teacher: 'TS. Nguyễn Văn Bình' },
+    { id: 'cls2', name: 'CNTT02', department: 'Công nghệ thông tin', teacher: 'ThS. Trần Thị Lan' },
+    { id: 'cls3', name: 'KTPM01', department: 'Kỹ thuật phần mềm',  teacher: 'PGS. Lê Minh Tuấn' },
+    { id: 'cls4', name: 'HTTT01', department: 'Hệ thống thông tin',  teacher: 'TS. Phạm Quốc Hùng' },
+  ],
+  students: [
+    { id: 'sv001', fullName: 'Nguyễn Thị Mai Anh',  dob: '2003-04-15', gender: 'Nữ',  phone: '0901234567', email: 'maianh@email.com',    address: '12 Lê Lợi, Q.1, TP.HCM',           classId: 'cls1' },
+    { id: 'sv002', fullName: 'Trần Văn Khoa',        dob: '2002-11-20', gender: 'Nam', phone: '0912345678', email: 'khoa.tran@email.com',  address: '45 Trần Hưng Đạo, Q.5, TP.HCM',    classId: 'cls1' },
+    { id: 'sv003', fullName: 'Lê Thị Hương Giang',   dob: '2003-07-08', gender: 'Nữ',  phone: '0923456789', email: 'giang.le@email.com',   address: '78 Nguyễn Trãi, Q.Tân Bình',        classId: 'cls2' },
+    { id: 'sv004', fullName: 'Phạm Minh Đức',        dob: '2002-03-25', gender: 'Nam', phone: '0934567890', email: 'duc.pham@email.com',   address: '23 CMT8, Q.3, TP.HCM',              classId: 'cls2' },
+    { id: 'sv005', fullName: 'Hoàng Thị Ngọc Linh',  dob: '2003-09-12', gender: 'Nữ',  phone: '0945678901', email: 'linh.hoang@email.com', address: '56 Điện Biên Phủ, Q.Bình Thạnh',    classId: 'cls3' },
+    { id: 'sv006', fullName: 'Vũ Quốc Bảo',          dob: '2001-12-30', gender: 'Nam', phone: '0956789012', email: 'bao.vu@email.com',     address: '89 Lạc Long Quân, Q.11',            classId: 'cls3' },
+    { id: 'sv007', fullName: 'Đặng Thị Thu Hà',      dob: '2003-06-18', gender: 'Nữ',  phone: '0967890123', email: 'ha.dang@email.com',    address: '34 Phan Văn Trị, Q.Gò Vấp',         classId: 'cls4' },
+    { id: 'sv008', fullName: 'Bùi Văn Tiến',         dob: '2002-08-05', gender: 'Nam', phone: '0978901234', email: 'tien.bui@email.com',   address: '67 Nguyễn Oanh, Q.Gò Vấp',          classId: 'cls4' },
+    { id: 'sv009', fullName: 'Ngô Thị Ánh Tuyết',    dob: '2003-02-14', gender: 'Nữ',  phone: '0989012345', email: 'tuyet.ngo@email.com',  address: '11 Âu Cơ, Q.Tân Phú',              classId: 'cls1' },
+    { id: 'sv010', fullName: 'Dương Văn Thắng',       dob: '2002-05-22', gender: 'Nam', phone: '0990123456', email: 'thang.duong@email.com',address: '90 Cộng Hòa, Q.Tân Bình',           classId: 'cls3' },
+  ],
+  grades: [
+    // sv001 – Nguyễn Thị Mai Anh (Giỏi)
+    { id: 'g001', studentId: 'sv001', subject: 'Lập trình Web',       score: 9.0,  semester: 'HK1 2024-2025' },
+    { id: 'g002', studentId: 'sv001', subject: 'Cơ sở dữ liệu',       score: 8.5,  semester: 'HK1 2024-2025' },
+    { id: 'g003', studentId: 'sv001', subject: 'Mạng máy tính',        score: 8.0,  semester: 'HK2 2024-2025' },
+    // sv002 – Trần Văn Khoa (Khá)
+    { id: 'g004', studentId: 'sv002', subject: 'Lập trình Web',       score: 7.5,  semester: 'HK1 2024-2025' },
+    { id: 'g005', studentId: 'sv002', subject: 'Cơ sở dữ liệu',       score: 6.8,  semester: 'HK1 2024-2025' },
+    { id: 'g006', studentId: 'sv002', subject: 'Giải thuật',           score: 7.2,  semester: 'HK2 2024-2025' },
+    // sv003 – Lê Thị Hương Giang (Giỏi)
+    { id: 'g007', studentId: 'sv003', subject: 'Toán cao cấp',         score: 9.5,  semester: 'HK1 2024-2025' },
+    { id: 'g008', studentId: 'sv003', subject: 'Lập trình hướng đối tượng', score: 9.0, semester: 'HK1 2024-2025' },
+    // sv004 – Phạm Minh Đức (Trung bình)
+    { id: 'g009', studentId: 'sv004', subject: 'Toán cao cấp',         score: 5.5,  semester: 'HK1 2024-2025' },
+    { id: 'g010', studentId: 'sv004', subject: 'Vật lý đại cương',     score: 5.0,  semester: 'HK2 2024-2025' },
+    // sv005 – Hoàng Thị Ngọc Linh (Giỏi)
+    { id: 'g011', studentId: 'sv005', subject: 'Kiểm thử phần mềm',    score: 8.8,  semester: 'HK1 2024-2025' },
+    { id: 'g012', studentId: 'sv005', subject: 'Quản lý dự án CNTT',   score: 9.2,  semester: 'HK2 2024-2025' },
+    // sv006 – Vũ Quốc Bảo (Yếu)
+    { id: 'g013', studentId: 'sv006', subject: 'Lập trình hướng đối tượng', score: 4.0, semester: 'HK1 2024-2025' },
+    { id: 'g014', studentId: 'sv006', subject: 'Cơ sở dữ liệu',       score: 4.5,  semester: 'HK1 2024-2025' },
+    // sv007 – Đặng Thị Thu Hà (Khá)
+    { id: 'g015', studentId: 'sv007', subject: 'Phân tích hệ thống',   score: 7.8,  semester: 'HK1 2024-2025' },
+    { id: 'g016', studentId: 'sv007', subject: 'Lập trình Web',       score: 8.0,  semester: 'HK2 2024-2025' },
+    // sv008 – Bùi Văn Tiến (Trung bình)
+    { id: 'g017', studentId: 'sv008', subject: 'Mạng máy tính',        score: 6.0,  semester: 'HK1 2024-2025' },
+    { id: 'g018', studentId: 'sv008', subject: 'An toàn thông tin',     score: 5.8,  semester: 'HK2 2024-2025' },
+    // sv009 – Ngô Thị Ánh Tuyết (Giỏi)
+    { id: 'g019', studentId: 'sv009', subject: 'Trí tuệ nhân tạo',     score: 9.3,  semester: 'HK1 2024-2025' },
+    { id: 'g020', studentId: 'sv009', subject: 'Học máy',              score: 8.7,  semester: 'HK2 2024-2025' },
+    // sv010 – Dương Văn Thắng (Khá)
+    { id: 'g021', studentId: 'sv010', subject: 'Kiểm thử phần mềm',    score: 7.0,  semester: 'HK1 2024-2025' },
+    { id: 'g022', studentId: 'sv010', subject: 'Quản lý dự án CNTT',   score: 6.9,  semester: 'HK2 2024-2025' },
+  ]
+};
 
-  function toast(msg,type='info'){
-    const icons={success:'✅',error:'❌',info:'ℹ️'};
-    const el=document.createElement('div');
-    el.className=`toast ${type}`;
-    el.innerHTML=`<span>${icons[type]}</span><span>${msg}</span>`;
-    document.getElementById('toast-container').appendChild(el);
-    setTimeout(()=>{el.style.animation='slideOut .3s ease forwards';setTimeout(()=>el.remove(),300);},3000);
-  }
+// ── In-memory users (not persisted — resets on reload like the old server) ─
+const USERS = [
+  { id: 'u1', username: 'giaovien',   password: '123456', role: 'teacher', displayName: 'Giáo Viên Admin' },
+  { id: 'u2', username: 'giaovien2',  password: '123456', role: 'teacher', displayName: 'TS. Nguyễn Văn Bình' },
+  { id: 'u3', username: 'sinhvien01', password: '123456', role: 'student', displayName: 'Nguyễn Thị Mai Anh', studentId: 'sv001' },
+];
 
-  function openModal(id){document.getElementById(id).classList.add('open');}
-  function closeModal(id){document.getElementById(id).classList.remove('open');}
+// ── LocalStorage helpers ────────────────────────────────────────────────────
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  // First run — seed demo data
+  const initial = { students: SEED_DATA.students, classes: SEED_DATA.classes, grades: SEED_DATA.grades };
+  saveStore(initial);
+  return initial;
+}
+function saveStore(store) {
+  localStorage.setItem(STORE_KEY, JSON.stringify(store));
+}
+function genId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
 
-  async function apiFetch(url,options={}){
-    const token = getAuthToken();
-    const headers = options.headers || {};
-    if (token) headers['Authorization'] = `Bearer ${token}`;
-    
-    try{
-      const res = await fetch(API+url, { ...options, headers });
-      const data = await res.json();
-      
-      if(res.status === 401) {
-        handleAuthFailure();
-        throw new Error((data.errors||[data.error]).join(', '));
-      }
-      
-      if(!res.ok) throw new Error((data.errors||[data.error]).join(', '));
-      return data;
-    } catch(e) {
-      if(e.message !== 'Chưa đăng nhập. Vui lòng cung cấp token.' && e.message !== 'Phiên đăng nhập không hợp lệ hoặc đã hết hạn.') {
-        toast(e.message||'Lỗi kết nối','error');
-      }
-      throw e;
+let db = loadStore();   // live in-memory copy
+
+// ── Auth (in-memory sessions, not persisted) ───────────────────────────────
+const sessions = new Map();
+function getAuthToken()   { return localStorage.getItem('qlhh_token'); }
+function setAuthToken(t)  { localStorage.setItem('qlhh_token', t); }
+function clearAuthToken() { localStorage.removeItem('qlhh_token'); }
+
+// ════════════════════════════════════════════════════════════════════════════
+//  LOCAL API — mimics the old Express routes, returns data synchronously
+// ════════════════════════════════════════════════════════════════════════════
+
+const localAPI = {
+  // Auth
+  login(username, password) {
+    const user = USERS.find(u => u.username === username && u.password === password);
+    if (!user) throw new Error('Tên đăng nhập hoặc mật khẩu không chính xác.');
+    const token = genId() + genId();
+    sessions.set(token, { userId: user.id, role: user.role, studentId: user.studentId || null });
+    const { password: _, ...userInfo } = user;
+    return { token, user: userInfo };
+  },
+  logout(token) {
+    sessions.delete(token);
+  },
+  me(token) {
+    const sess = sessions.get(token);
+    if (!sess) throw new Error('Phiên đăng nhập không hợp lệ.');
+    const user = USERS.find(u => u.id === sess.userId);
+    if (!user) throw new Error('Không tìm thấy người dùng.');
+    const { password: _, ...userInfo } = user;
+    return { user: userInfo };
+  },
+  currentSession(token) { return sessions.get(token) || null; },
+
+  // Students
+  getStudents(sess) {
+    if (sess.role === 'student') {
+      return db.students.filter(s => s.id === sess.studentId);
     }
-  }
+    return [...db.students];
+  },
+  getStudent(id) {
+    const s = db.students.find(s => s.id === id);
+    if (!s) throw new Error('Không tìm thấy sinh viên.');
+    return s;
+  },
+  getTranscript(id) {
+    const s = db.students.find(s => s.id === id);
+    if (!s) throw new Error('Không tìm thấy sinh viên.');
+    const grades = db.grades.filter(g => g.studentId === id);
+    const avg = grades.length ? +(grades.reduce((a, g) => a + g.score, 0) / grades.length).toFixed(2) : null;
+    return { ...s, grades, average: avg };
+  },
+  addStudent(body) {
+    const errors = [];
+    if (!body.fullName?.trim()) errors.push('Họ tên không được để trống.');
+    if (!body.dob) errors.push('Ngày sinh không được để trống.');
+    if (errors.length) throw new Error(errors.join(' '));
+    const student = { id: genId(), ...body };
+    db.students.push(student);
+    saveStore(db);
+    return student;
+  },
+  updateStudent(id, body) {
+    const idx = db.students.findIndex(s => s.id === id);
+    if (idx === -1) throw new Error('Không tìm thấy sinh viên.');
+    db.students[idx] = { ...db.students[idx], ...body };
+    saveStore(db);
+    return db.students[idx];
+  },
+  deleteStudent(id) {
+    const idx = db.students.findIndex(s => s.id === id);
+    if (idx === -1) throw new Error('Không tìm thấy sinh viên.');
+    db.students.splice(idx, 1);
+    db.grades = db.grades.filter(g => g.studentId !== id);
+    saveStore(db);
+  },
 
-  function handleAuthFailure() {
-    clearAuthToken();
-    currentUser = null;
-    document.getElementById('app-container').style.display = 'none';
-    document.getElementById('login-page').style.display = 'flex';
-  }
+  // Classes
+  getClasses() { return [...db.classes]; },
+  addClass(body) {
+    if (!body.name?.trim()) throw new Error('Tên lớp không được để trống.');
+    const cls = { id: genId(), ...body };
+    db.classes.push(cls);
+    saveStore(db);
+    return cls;
+  },
+  updateClass(id, body) {
+    const idx = db.classes.findIndex(c => c.id === id);
+    if (idx === -1) throw new Error('Không tìm thấy lớp học.');
+    db.classes[idx] = { ...db.classes[idx], ...body };
+    saveStore(db);
+    return db.classes[idx];
+  },
+  deleteClass(id) {
+    if (db.students.some(s => s.classId === id)) throw new Error('Không thể xóa lớp còn sinh viên.');
+    const idx = db.classes.findIndex(c => c.id === id);
+    if (idx === -1) throw new Error('Không tìm thấy lớp học.');
+    db.classes.splice(idx, 1);
+    saveStore(db);
+  },
 
-  async function handleLogin(e) {
-    e.preventDefault();
-    const btn = document.getElementById('login-btn');
-    btn.textContent = 'Đang đăng nhập...';
-    btn.disabled = true;
-    
-    try {
-      const body = {
-        username: document.getElementById('login-username').value.trim(),
-        password: document.getElementById('login-password').value
-      };
-      
-      const res = await fetch(`${API}/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      });
-      
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
-      
-      setAuthToken(data.token);
-      await checkAuth(); // Load the app
-      toast('Đăng nhập thành công', 'success');
-    } catch(e) {
-      toast(e.message, 'error');
-    } finally {
-      btn.textContent = 'Đăng Nhập';
-      btn.disabled = false;
-    }
-  }
+  // Grades
+  getGrades(sess) {
+    if (sess.role === 'student') return db.grades.filter(g => g.studentId === sess.studentId);
+    return [...db.grades];
+  },
+  addGrade(body) {
+    const errors = [];
+    if (!body.studentId) errors.push('Chưa chọn sinh viên.');
+    if (!body.subject?.trim()) errors.push('Môn học không được để trống.');
+    const score = parseFloat(body.score);
+    if (isNaN(score) || score < 0 || score > 10) errors.push('Điểm phải từ 0 đến 10.');
+    if (errors.length) throw new Error(errors.join(' '));
+    const grade = { id: genId(), ...body, score };
+    db.grades.push(grade);
+    saveStore(db);
+    return grade;
+  },
+  updateGrade(id, body) {
+    const idx = db.grades.findIndex(g => g.id === id);
+    if (idx === -1) throw new Error('Không tìm thấy bản ghi điểm.');
+    const score = parseFloat(body.score);
+    if (isNaN(score) || score < 0 || score > 10) throw new Error('Điểm phải từ 0 đến 10.');
+    db.grades[idx] = { ...db.grades[idx], ...body, score };
+    saveStore(db);
+    return db.grades[idx];
+  },
+  deleteGrade(id) {
+    const idx = db.grades.findIndex(g => g.id === id);
+    if (idx === -1) throw new Error('Không tìm thấy bản ghi điểm.');
+    db.grades.splice(idx, 1);
+    saveStore(db);
+  },
 
-  async function handleLogout() {
-    try {
-      await apiFetch('/auth/logout', { method: 'POST' });
-    } catch (e) {
-      // Ignore errors on logout
-    }
+  // Summary
+  getSummary() {
+    const totalStudents = db.students.length;
+    const totalClasses  = db.classes.length;
+    const allScores = db.grades.map(g => g.score);
+    const schoolAverage = allScores.length ? +(allScores.reduce((a,b) => a+b, 0) / allScores.length).toFixed(2) : null;
+
+    // Classify each student
+    const ac = { 'Giỏi': 0, 'Khá': 0, 'Trung bình': 0, 'Yếu': 0, 'Chưa có điểm': 0 };
+    db.students.forEach(s => {
+      const sg = db.grades.filter(g => g.studentId === s.id);
+      if (!sg.length) { ac['Chưa có điểm']++; return; }
+      const avg = sg.reduce((a, g) => a + g.score, 0) / sg.length;
+      if (avg >= 8) ac['Giỏi']++;
+      else if (avg >= 6.5) ac['Khá']++;
+      else if (avg >= 5) ac['Trung bình']++;
+      else ac['Yếu']++;
+    });
+
+    const byClass = {};
+    db.classes.forEach(c => { byClass[c.name] = db.students.filter(s => s.classId === c.id).length; });
+
+    return { totalStudents, totalClasses, schoolAverage, academicClassification: ac, byClass };
+  },
+
+  // Search
+  search(query, sess) {
+    const q = query.toLowerCase().trim();
+    if (!q) return [];
+    let pool = db.students;
+    if (sess.role === 'student') pool = pool.filter(s => s.id === sess.studentId);
+    return pool.filter(s =>
+      s.fullName?.toLowerCase().includes(q) ||
+      s.id?.toLowerCase().includes(q) ||
+      s.phone?.includes(q) ||
+      s.email?.toLowerCase().includes(q)
+    );
+  }
+};
+
+// ════════════════════════════════════════════════════════════════════════════
+//  UI STATE
+// ════════════════════════════════════════════════════════════════════════════
+let allStudents = [], allClasses = [], allGrades = [];
+let currentUser = null;
+
+const pageTitles = {
+  dashboard: ['Tổng Quan','Thống kê tổng thể hệ thống'],
+  students:  ['Sinh Viên','Quản lý danh sách sinh viên'],
+  classes:   ['Lớp Học','Quản lý các lớp học'],
+  grades:    ['Điểm Số','Nhập và quản lý điểm số'],
+  search:    ['Tìm Kiếm','Tìm kiếm sinh viên trong hệ thống'],
+};
+
+// ── Theme ──────────────────────────────────────────────────────────────────
+function getCurrentTheme() { return document.documentElement.getAttribute('data-theme') || 'dark'; }
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('qlhh_theme', theme);
+  const icon = theme === 'dark' ? '☀️' : '🌙';
+  const loginBtn = document.getElementById('login-theme-btn');
+  const topBtn   = document.getElementById('topbar-theme-btn');
+  if (loginBtn) loginBtn.textContent = icon;
+  if (topBtn)   topBtn.textContent   = icon;
+}
+function toggleTheme() {
+  applyTheme(getCurrentTheme() === 'dark' ? 'light' : 'dark');
+}
+// Init theme from storage
+(function() {
+  const saved = localStorage.getItem('qlhh_theme') || 'dark';
+  applyTheme(saved);
+})();
+
+// ── Pages ──────────────────────────────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  const [t, s] = pageTitles[name];
+  document.getElementById('page-title').textContent = t;
+  document.getElementById('page-subtitle').textContent = s;
+}
+
+// ── Toast ──────────────────────────────────────────────────────────────────
+function toast(msg, type = 'info') {
+  const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span>${icons[type]}</span><span>${msg}</span>`;
+  document.getElementById('toast-container').appendChild(el);
+  setTimeout(() => { el.style.animation = 'slideOut .3s ease forwards'; setTimeout(() => el.remove(), 300); }, 3000);
+}
+
+// ── Modals ─────────────────────────────────────────────────────────────────
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// ── Auth ───────────────────────────────────────────────────────────────────
+function fillDemo(u, p) {
+  document.getElementById('login-username').value = u;
+  document.getElementById('login-password').value = p;
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const btn = document.getElementById('login-btn');
+  btn.textContent = 'Đang đăng nhập...';
+  btn.disabled = true;
+  try {
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value;
+    const { token, user } = localAPI.login(username, password);
+    setAuthToken(token);
+    currentUser = user;
+    applyUserUI();
+    await init();
+    document.getElementById('login-page').style.display = 'none';
+    document.getElementById('app-container').style.display = 'block';
+    showPage(currentUser?.role === 'student' ? 'students' : 'dashboard');
+    toast('Đăng nhập thành công 👋', 'success');
+  } catch(err) {
+    toast(err.message || 'Lỗi đăng nhập', 'error');
+  } finally {
+    btn.textContent = '🔐 Đăng Nhập';
+    btn.disabled = false;
+  }
+}
+
+function handleAuthFailure() {
+  clearAuthToken();
+  currentUser = null;
+  document.getElementById('app-container').style.display = 'none';
+  document.getElementById('login-page').style.display = 'flex';
+}
+
+function handleLogout() {
+  const token = getAuthToken();
+  if (token) localAPI.logout(token);
+  handleAuthFailure();
+  toast('Đã đăng xuất', 'info');
+}
+
+function checkAuth() {
+  const token = getAuthToken();
+  if (!token) return handleAuthFailure();
+  try {
+    const { user } = localAPI.me(token);
+    currentUser = user;
+    applyUserUI();
+    document.getElementById('login-page').style.display = 'none';
+    document.getElementById('app-container').style.display = 'block';
+    init().then(() => showPage(currentUser?.role === 'student' ? 'students' : 'dashboard'));
+  } catch(e) {
     handleAuthFailure();
   }
+}
 
-  async function checkAuth() {
-    const token = getAuthToken();
-    if (!token) return handleAuthFailure();
-    
-    try {
-      const data = await apiFetch('/auth/me');
-      currentUser = data.user;
-      
-      // Update UI
-      document.getElementById('user-display-name').textContent = currentUser.displayName;
-      document.getElementById('user-role-label').textContent = currentUser.role === 'teacher' ? 'Giáo viên' : 'Sinh viên';
-      
-      if (currentUser.role === 'teacher') {
-        document.body.classList.add('role-teacher');
-        document.body.classList.remove('role-student');
-      } else {
-        document.body.classList.add('role-student');
-        document.body.classList.remove('role-teacher');
-      }
-      
-      // Show App
-      document.getElementById('login-page').style.display = 'none';
-      document.getElementById('app-container').style.display = 'block';
-      
-      // Load data
-      await init();
-      showPage('dashboard');
-    } catch (e) {
-      // Auth failed, apiFetch will handle the UI reset
-    }
+function applyUserUI() {
+  if (!currentUser) return;
+  document.getElementById('user-display-name').textContent = currentUser.displayName;
+  document.getElementById('user-role-label').textContent = currentUser.role === 'teacher' ? '👨‍🏫 Giáo viên' : '👨‍🎓 Sinh viên';
+  document.getElementById('user-avatar').textContent = currentUser.displayName?.[0]?.toUpperCase() || '?';
+  if (currentUser.role === 'teacher') {
+    document.body.classList.add('role-teacher');
+    document.body.classList.remove('role-student');
+  } else {
+    document.body.classList.add('role-student');
+    document.body.classList.remove('role-teacher');
   }
+}
 
-  async function loadStudents(){
-    allStudents = await apiFetch('/students');
-    renderStudentsTable(allStudents);
-    if (currentUser && currentUser.role === 'teacher') {
-       populateStudentSelects();
-    }
+function getSession() {
+  const token = getAuthToken();
+  return localAPI.currentSession(token);
+}
+
+// ── Data loaders ───────────────────────────────────────────────────────────
+function loadStudents() {
+  const sess = getSession();
+  allStudents = localAPI.getStudents(sess);
+  renderStudentsTable(allStudents);
+  if (currentUser?.role === 'teacher') populateStudentSelects();
+}
+function loadClasses() {
+  allClasses = localAPI.getClasses();
+  if (currentUser?.role === 'teacher') {
+    renderClassesTable(allClasses);
+    populateClassSelects();
   }
-  async function loadClasses(){
-    allClasses = await apiFetch('/classes');
-    if (currentUser && currentUser.role === 'teacher') {
-       renderClassesTable(allClasses);
-       populateClassSelects();
-    }
-  }
-  async function loadGrades(){
-    allGrades = await apiFetch('/grades');
-    if (currentUser && currentUser.role === 'teacher') {
-      renderGradesTable(allGrades);
-    }
-  }
-  async function loadSummary(){
-    const data=await apiFetch('/summary');
-    document.getElementById('dash-students').textContent=data.totalStudents;
-    
-    if (currentUser && currentUser.role === 'teacher') {
-      document.getElementById('dash-classes').textContent=data.totalClasses;
-    }
-    
-    document.getElementById('dash-avg').textContent=data.schoolAverage!==null?data.schoolAverage.toFixed(2):'N/A';
-    const ac=data.academicClassification||{};
-    document.getElementById('dash-gioi').textContent=ac['Giỏi']||0;
-    const colors={'Giỏi':'#10b981','Khá':'#6366f1','Trung bình':'#f59e0b','Yếu':'#ef4444','Chưa có điểm':'#94a3b8'};
-    document.getElementById('dash-classification').innerHTML=Object.entries(ac).map(([k,v])=>
-      `<div class="class-item"><div class="val" style="color:${colors[k]||'#fff'}">${v}</div><div class="lbl">${k}</div></div>`).join('');
-    const byClass=data.byClass||{};
-    const entries=Object.entries(byClass);
-    const max=Math.max(1,...entries.map(([,v])=>v));
-    document.getElementById('dash-by-class').innerHTML=entries.length
-      ?entries.map(([name,count])=>`
+}
+function loadGrades() {
+  const sess = getSession();
+  allGrades = localAPI.getGrades(sess);
+  if (currentUser?.role === 'teacher') renderGradesTable(allGrades);
+}
+function loadSummary() {
+  const data = localAPI.getSummary();
+  document.getElementById('dash-students').textContent = data.totalStudents;
+  if (currentUser?.role === 'teacher') document.getElementById('dash-classes').textContent = data.totalClasses;
+  document.getElementById('dash-avg').textContent = data.schoolAverage !== null ? data.schoolAverage.toFixed(2) : 'N/A';
+
+  const ac = data.academicClassification || {};
+  const colors = { 'Giỏi':'#10b981','Khá':'#6366f1','Trung bình':'#f59e0b','Yếu':'#ef4444','Chưa có điểm':'#94a3b8' };
+  document.getElementById('dash-gioi').textContent = ac['Giỏi'] || 0;
+  document.getElementById('dash-classification').innerHTML = Object.entries(ac)
+    .map(([k,v]) => `<div class="class-item"><div class="val" style="color:${colors[k]||'#fff'}">${v}</div><div class="lbl">${k}</div></div>`).join('');
+
+  const byClass = data.byClass || {};
+  const entries = Object.entries(byClass);
+  const max = Math.max(1, ...entries.map(([,v]) => v));
+  document.getElementById('dash-by-class').innerHTML = entries.length
+    ? entries.map(([name, count]) => `
         <div style="margin-bottom:12px;">
-          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>${name}</span><span style="color:var(--primary-light);font-weight:600;">${count}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>${name}</span><span style="color:var(--primary);font-weight:600;">${count}</span></div>
           <div class="score-track"><div class="score-fill" style="width:${(count/max*100).toFixed(1)}%;background:linear-gradient(90deg,var(--primary),var(--secondary))"></div></div>
         </div>`).join('')
-      :'<div class="empty"><div class="empty-icon">📊</div><p>Chưa có dữ liệu</p></div>';
-  }
+    : '<div class="empty"><div class="empty-icon">📊</div><p>Chưa có dữ liệu</p></div>';
+}
 
-  async function refreshAll(){
-    await Promise.all([loadClasses(), loadStudents(), loadGrades(), loadSummary()]);
-    toast('Đã làm mới dữ liệu','success');
-  }
+async function refreshAll() {
+  loadClasses(); loadStudents(); loadGrades(); loadSummary();
+  toast('Đã làm mới dữ liệu', 'success');
+}
 
-  function getClassName(classId){
-    const cls=allClasses.find(c=>c.id===classId);
-    return cls?cls.name:'<span style="color:var(--text-muted)">–</span>';
-  }
+async function init() {
+  loadClasses();
+  loadStudents();
+  loadGrades();
+  loadSummary();
+}
 
-  function genderBadge(g){
-    if(g==='Nam')return'<span class="badge badge-blue">♂ Nam</span>';
-    if(g==='Nữ')return'<span class="badge badge-red" style="background:rgba(236,72,153,.2);color:#f472b6;">♀ Nữ</span>';
-    return`<span class="badge badge-gray">${g||'–'}</span>`;
-  }
+// ── Helpers ────────────────────────────────────────────────────────────────
+function getClassName(classId) {
+  const cls = allClasses.find(c => c.id === classId);
+  return cls ? cls.name : '<span style="color:var(--text-muted)">–</span>';
+}
+function genderBadge(g) {
+  if (g === 'Nam') return '<span class="badge badge-blue">♂ Nam</span>';
+  if (g === 'Nữ')  return '<span class="badge badge-red" style="background:rgba(236,72,153,.15);color:#f472b6;">♀ Nữ</span>';
+  return `<span class="badge badge-gray">${g||'–'}</span>`;
+}
+function scoreColor(s) { if(s>=8)return'#10b981';if(s>=6.5)return'#6366f1';if(s>=5)return'#f59e0b';return'#ef4444'; }
+function scoreClassLabel(s) {
+  if(s>=8)  return '<span class="badge badge-green">Giỏi</span>';
+  if(s>=6.5)return '<span class="badge badge-blue">Khá</span>';
+  if(s>=5)  return '<span class="badge badge-orange">Trung bình</span>';
+  return '<span class="badge badge-red">Yếu</span>';
+}
 
-  function scoreColor(s){
-    if(s>=8)return'#10b981';if(s>=6.5)return'#6366f1';if(s>=5)return'#f59e0b';return'#ef4444';
-  }
-  function scoreClassLabel(s){
-    if(s>=8)return'<span class="badge badge-green">Giỏi</span>';
-    if(s>=6.5)return'<span class="badge badge-blue">Khá</span>';
-    if(s>=5)return'<span class="badge badge-orange">Trung bình</span>';
-    return'<span class="badge badge-red">Yếu</span>';
-  }
+// ── Students CRUD ──────────────────────────────────────────────────────────
+function renderStudentsTable(data) {
+  const tbody = document.getElementById('sv-tbody');
+  document.getElementById('sv-count').textContent = `${data.length} sinh viên`;
+  if (!data.length) { tbody.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="empty-icon">👤</div><p>Chưa có sinh viên nào</p></div></td></tr>`; return; }
+  const isTeacher = currentUser?.role === 'teacher';
+  tbody.innerHTML = data.map(s => `
+    <tr>
+      <td><span class="badge badge-gray">${s.id}</span></td>
+      <td><strong>${s.fullName}</strong></td>
+      <td>${s.dob || '–'}</td>
+      <td>${genderBadge(s.gender)}</td>
+      <td>${s.phone || '–'}</td>
+      <td>${getClassName(s.classId)}</td>
+      <td><div class="table-actions">
+        <button class="btn btn-primary btn-sm" onclick="viewTranscript('${s.id}')">📋 ${!isTeacher ? 'Bảng Điểm' : ''}</button>
+        ${isTeacher ? `<button class="btn btn-warning btn-sm" onclick="openEditStudent('${s.id}')">✏️</button>
+                       <button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">🗑</button>` : ''}
+      </div></td>
+    </tr>`).join('');
+}
 
-  function renderStudentsTable(data){
-    const tbody=document.getElementById('sv-tbody');
-    document.getElementById('sv-count').textContent=`${data.length} sinh viên`;
-    if(!data.length){tbody.innerHTML=`<tr><td colspan="7"><div class="empty"><div class="empty-icon">👤</div><p>Chưa có sinh viên nào</p></div></td></tr>`;return;}
-    
-    const isTeacher = currentUser && currentUser.role === 'teacher';
-    
-    tbody.innerHTML=data.map(s=>`
-      <tr>
-        <td><span class="badge badge-gray">${s.id}</span></td>
-        <td><strong>${s.fullName}</strong></td>
-        <td>${s.dob||'–'}</td>
-        <td>${genderBadge(s.gender)}</td>
-        <td>${s.phone||'–'}</td>
-        <td>${getClassName(s.classId)}</td>
-        <td><div class="table-actions">
-          <button class="btn btn-primary btn-sm" onclick="viewTranscript('${s.id}')">📋 ${!isTeacher ? 'Bảng Điểm' : ''}</button>
-          ${isTeacher ? `<button class="btn btn-warning btn-sm" onclick="openEditStudent('${s.id}')">✏️</button>
-                         <button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">🗑</button>` : ''}
-        </div></td>
-      </tr>`).join('');
-  }
+function filterStudents() {
+  const q = document.getElementById('sv-search').value.toLowerCase();
+  if (!q) return renderStudentsTable(allStudents);
+  renderStudentsTable(allStudents.filter(s =>
+    s.fullName?.toLowerCase().includes(q) || s.id?.toLowerCase().includes(q) ||
+    getClassName(s.classId).toLowerCase().includes(q) || s.phone?.includes(q)));
+}
 
-  function filterStudents(){
-    const q=document.getElementById('sv-search').value.toLowerCase();
-    if(!q)return renderStudentsTable(allStudents);
-    renderStudentsTable(allStudents.filter(s=>
-      s.fullName?.toLowerCase().includes(q)||s.id?.toLowerCase().includes(q)||
-      getClassName(s.classId).toLowerCase().includes(q)||s.phone?.includes(q)));
-  }
-
-  async function addStudent(e){
-    e.preventDefault();
-    const body={
-      fullName:document.getElementById('sv-fullName').value.trim(),
-      dob:document.getElementById('sv-dob').value,
-      gender:document.getElementById('sv-gender').value,
-      phone:document.getElementById('sv-phone').value.trim(),
-      email:document.getElementById('sv-email').value.trim(),
-      address:document.getElementById('sv-address').value.trim(),
-      classId:document.getElementById('sv-classId').value||undefined,
+function addStudent(e) {
+  e.preventDefault();
+  try {
+    const body = {
+      fullName: document.getElementById('sv-fullName').value.trim(),
+      dob:      document.getElementById('sv-dob').value,
+      gender:   document.getElementById('sv-gender').value,
+      phone:    document.getElementById('sv-phone').value.trim(),
+      email:    document.getElementById('sv-email').value.trim(),
+      address:  document.getElementById('sv-address').value.trim(),
+      classId:  document.getElementById('sv-classId').value || undefined,
     };
-    await apiFetch('/students',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    toast('Đã thêm sinh viên thành công!','success');
+    localAPI.addStudent(body);
+    toast('Đã thêm sinh viên thành công!', 'success');
     e.target.reset();
-    await loadStudents();await loadSummary();
-  }
+    loadStudents(); loadSummary();
+  } catch(err) { toast(err.message, 'error'); }
+}
 
-  async function deleteStudent(id){
-    if(!confirm('Bạn có chắc muốn xóa sinh viên này? Điểm số của sinh viên cũng sẽ bị xóa.'))return;
-    await apiFetch(`/students/${id}`,{method:'DELETE'});
-    toast('Đã xóa sinh viên','success');
-    await loadStudents();await loadGrades();await loadSummary();
-  }
+function deleteStudent(id) {
+  if (!confirm('Bạn có chắc muốn xóa sinh viên này? Điểm số của sinh viên cũng sẽ bị xóa.')) return;
+  try {
+    localAPI.deleteStudent(id);
+    toast('Đã xóa sinh viên', 'success');
+    loadStudents(); loadGrades(); loadSummary();
+  } catch(err) { toast(err.message, 'error'); }
+}
 
-  function openEditStudent(id){
-    const s=allStudents.find(x=>x.id===id);if(!s)return;
-    document.getElementById('edit-sv-id').value=s.id;
-    document.getElementById('edit-sv-fullName').value=s.fullName||'';
-    document.getElementById('edit-sv-dob').value=s.dob||'';
-    document.getElementById('edit-sv-gender').value=s.gender||'Nam';
-    document.getElementById('edit-sv-phone').value=s.phone||'';
-    document.getElementById('edit-sv-email').value=s.email||'';
-    document.getElementById('edit-sv-address').value=s.address||'';
-    document.getElementById('edit-sv-classId').innerHTML='<option value="">-- Chưa xếp lớp --</option>'+
-      allClasses.map(c=>`<option value="${c.id}"${c.id===s.classId?' selected':''}>${c.name}</option>`).join('');
-    openModal('modal-edit-student');
-  }
+function openEditStudent(id) {
+  const s = allStudents.find(x => x.id === id); if (!s) return;
+  document.getElementById('edit-sv-id').value = s.id;
+  document.getElementById('edit-sv-fullName').value = s.fullName || '';
+  document.getElementById('edit-sv-dob').value = s.dob || '';
+  document.getElementById('edit-sv-gender').value = s.gender || 'Nam';
+  document.getElementById('edit-sv-phone').value = s.phone || '';
+  document.getElementById('edit-sv-email').value = s.email || '';
+  document.getElementById('edit-sv-address').value = s.address || '';
+  document.getElementById('edit-sv-classId').innerHTML = '<option value="">-- Chưa xếp lớp --</option>' +
+    allClasses.map(c => `<option value="${c.id}"${c.id===s.classId?' selected':''}>${c.name}</option>`).join('');
+  openModal('modal-edit-student');
+}
 
-  async function saveEditStudent(e){
-    e.preventDefault();
-    const id=document.getElementById('edit-sv-id').value;
-    const body={
-      fullName:document.getElementById('edit-sv-fullName').value.trim(),
-      dob:document.getElementById('edit-sv-dob').value,
-      gender:document.getElementById('edit-sv-gender').value,
-      phone:document.getElementById('edit-sv-phone').value.trim(),
-      email:document.getElementById('edit-sv-email').value.trim(),
-      address:document.getElementById('edit-sv-address').value.trim(),
-      classId:document.getElementById('edit-sv-classId').value||undefined,
+function saveEditStudent(e) {
+  e.preventDefault();
+  try {
+    const id = document.getElementById('edit-sv-id').value;
+    const body = {
+      fullName: document.getElementById('edit-sv-fullName').value.trim(),
+      dob:      document.getElementById('edit-sv-dob').value,
+      gender:   document.getElementById('edit-sv-gender').value,
+      phone:    document.getElementById('edit-sv-phone').value.trim(),
+      email:    document.getElementById('edit-sv-email').value.trim(),
+      address:  document.getElementById('edit-sv-address').value.trim(),
+      classId:  document.getElementById('edit-sv-classId').value || undefined,
     };
-    await apiFetch(`/students/${id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    toast('Đã cập nhật thông tin sinh viên!','success');
+    localAPI.updateStudent(id, body);
+    toast('Đã cập nhật thông tin sinh viên!', 'success');
     closeModal('modal-edit-student');
-    await loadStudents();await loadSummary();
-  }
+    loadStudents(); loadSummary();
+  } catch(err) { toast(err.message, 'error'); }
+}
 
-  async function viewTranscript(id){
-    const data=await apiFetch(`/students/${id}/transcript`);
-    const cls=allClasses.find(c=>c.id===data.classId);
-    
-    // API returns grades with transcript, or we can fetch them if teacher
-    // But backend /students/:id/transcript includes `grades` array
+function viewTranscript(id) {
+  try {
+    const data = localAPI.getTranscript(id);
+    const cls = allClasses.find(c => c.id === data.classId);
     const grades = data.grades || [];
-    
-    const clsLabel=(score)=>{
-      if(score===null||score===undefined)return'<span class="badge badge-gray">N/A</span>';
-      if(score>=8)return'<span class="badge badge-green">Giỏi</span>';
-      if(score>=6.5)return'<span class="badge badge-blue">Khá</span>';
-      if(score>=5)return'<span class="badge badge-orange">TB</span>';
-      return'<span class="badge badge-red">Yếu</span>';
+    const clsLabel = (score) => {
+      if (score === null || score === undefined) return '<span class="badge badge-gray">N/A</span>';
+      if (score >= 8)   return '<span class="badge badge-green">Giỏi</span>';
+      if (score >= 6.5) return '<span class="badge badge-blue">Khá</span>';
+      if (score >= 5)   return '<span class="badge badge-orange">TB</span>';
+      return '<span class="badge badge-red">Yếu</span>';
     };
-    document.getElementById('transcript-content').innerHTML=`
+    document.getElementById('transcript-content').innerHTML = `
       <div class="transcript-header">
         <div class="info-row"><span class="key">Họ Tên</span><span class="val">${data.fullName}</span></div>
         <div class="info-row"><span class="key">Ngày Sinh</span><span class="val">${data.dob||'–'}</span></div>
@@ -773,13 +1102,11 @@
         <strong>Bảng Điểm</strong>
         <div style="display:flex;gap:12px;align-items:center;">
           <span style="font-size:13px;color:var(--text-muted)">Điểm TB:</span>
-          <span style="font-size:20px;font-weight:700;color:${data.average!==null?scoreColor(data.average):'var(--text-muted)'}">
-            ${data.average!==null?data.average.toFixed(2):'N/A'}
-          </span>
+          <span style="font-size:20px;font-weight:700;color:${data.average!==null?scoreColor(data.average):'var(--text-muted)'}">${data.average!==null?data.average.toFixed(2):'N/A'}</span>
           ${data.average!==null?clsLabel(data.average):''}
         </div>
       </div>
-      ${grades.length?`<div class="table-wrap"><table>
+      ${grades.length ? `<div class="table-wrap"><table>
         <thead><tr><th>Môn Học</th><th>Học Kỳ</th><th>Điểm</th><th>Xếp Loại</th></tr></thead>
         <tbody>${grades.map(g=>`<tr>
           <td><strong>${g.subject}</strong></td>
@@ -787,226 +1114,213 @@
           <td><div class="score-bar"><div class="score-track" style="width:80px;"><div class="score-fill" style="width:${g.score*10}%;background:${scoreColor(g.score)};"></div></div><strong style="color:${scoreColor(g.score)}">${g.score}</strong></div></td>
           <td>${clsLabel(g.score)}</td>
         </tr>`).join('')}</tbody>
-      </table></div>`:'<div class="empty"><div class="empty-icon">📝</div><p>Chưa có điểm</p></div>'}`;
+      </table></div>` : '<div class="empty"><div class="empty-icon">📝</div><p>Chưa có điểm</p></div>'}`;
     openModal('modal-transcript');
-  }
+  } catch(err) { toast(err.message, 'error'); }
+}
 
-  function renderClassesTable(data){
-    const tbody=document.getElementById('cls-tbody');
-    document.getElementById('cls-count').textContent=`${data.length} lớp học`;
-    if(!data.length){tbody.innerHTML=`<tr><td colspan="6"><div class="empty"><div class="empty-icon">🏫</div><p>Chưa có lớp học nào</p></div></td></tr>`;return;}
-    
-    const isTeacher = currentUser && currentUser.role === 'teacher';
-    
-    tbody.innerHTML=data.map(c=>{
-      const count=allStudents.filter(s=>s.classId===c.id).length;
-      return`<tr>
-        <td><span class="badge badge-gray">${c.id}</span></td>
-        <td><strong>${c.name}</strong></td>
-        <td>${c.department||'–'}</td>
-        <td>${c.teacher||'–'}</td>
-        <td><span class="badge badge-blue">${count} SV</span></td>
-        ${isTeacher ? `
-        <td class="teacher-only-table"><div class="table-actions">
-          <button class="btn btn-warning btn-sm" onclick="openEditClass('${c.id}')">✏️</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteClass('${c.id}')">🗑</button>
-        </div></td>` : ''}
-      </tr>`;}).join('');
-  }
+// ── Classes CRUD ───────────────────────────────────────────────────────────
+function renderClassesTable(data) {
+  const tbody = document.getElementById('cls-tbody');
+  document.getElementById('cls-count').textContent = `${data.length} lớp học`;
+  if (!data.length) { tbody.innerHTML = `<tr><td colspan="6"><div class="empty"><div class="empty-icon">🏫</div><p>Chưa có lớp học nào</p></div></td></tr>`; return; }
+  const isTeacher = currentUser?.role === 'teacher';
+  tbody.innerHTML = data.map(c => {
+    const count = allStudents.filter(s => s.classId === c.id).length;
+    return `<tr>
+      <td><span class="badge badge-gray">${c.id}</span></td>
+      <td><strong>${c.name}</strong></td>
+      <td>${c.department||'–'}</td>
+      <td>${c.teacher||'–'}</td>
+      <td><span class="badge badge-blue">${count} SV</span></td>
+      ${isTeacher ? `<td class="teacher-only-table"><div class="table-actions">
+        <button class="btn btn-warning btn-sm" onclick="openEditClass('${c.id}')">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteClass('${c.id}')">🗑</button>
+      </div></td>` : ''}
+    </tr>`;
+  }).join('');
+}
 
-  async function addClass(e){
-    e.preventDefault();
-    const body={
-      name:document.getElementById('cls-name').value.trim(),
-      department:document.getElementById('cls-dept').value.trim(),
-      teacher:document.getElementById('cls-teacher').value.trim(),
+function addClass(e) {
+  e.preventDefault();
+  try {
+    const body = {
+      name:       document.getElementById('cls-name').value.trim(),
+      department: document.getElementById('cls-dept').value.trim(),
+      teacher:    document.getElementById('cls-teacher').value.trim(),
     };
-    await apiFetch('/classes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    toast('Đã thêm lớp học thành công!','success');
+    localAPI.addClass(body);
+    toast('Đã thêm lớp học thành công!', 'success');
     e.target.reset();
-    await loadClasses();await loadSummary();
-  }
+    loadClasses(); loadSummary();
+  } catch(err) { toast(err.message, 'error'); }
+}
 
-  async function deleteClass(id){
-    if(!confirm('Bạn có chắc muốn xóa lớp học này?'))return;
-    try{
-      await apiFetch(`/classes/${id}`,{method:'DELETE'});
-      toast('Đã xóa lớp học','success');
-      await loadClasses();await loadStudents();await loadSummary();
-    }catch{}
-  }
+function deleteClass(id) {
+  if (!confirm('Bạn có chắc muốn xóa lớp học này?')) return;
+  try {
+    localAPI.deleteClass(id);
+    toast('Đã xóa lớp học', 'success');
+    loadClasses(); loadStudents(); loadSummary();
+  } catch(err) { toast(err.message, 'error'); }
+}
 
-  function openEditClass(id){
-    const c=allClasses.find(x=>x.id===id);if(!c)return;
-    document.getElementById('edit-cls-id').value=c.id;
-    document.getElementById('edit-cls-name').value=c.name||'';
-    document.getElementById('edit-cls-dept').value=c.department||'';
-    document.getElementById('edit-cls-teacher').value=c.teacher||'';
-    openModal('modal-edit-class');
-  }
+function openEditClass(id) {
+  const c = allClasses.find(x => x.id === id); if (!c) return;
+  document.getElementById('edit-cls-id').value = c.id;
+  document.getElementById('edit-cls-name').value = c.name || '';
+  document.getElementById('edit-cls-dept').value = c.department || '';
+  document.getElementById('edit-cls-teacher').value = c.teacher || '';
+  openModal('modal-edit-class');
+}
 
-  async function saveEditClass(e){
-    e.preventDefault();
-    const id=document.getElementById('edit-cls-id').value;
-    const body={
-      name:document.getElementById('edit-cls-name').value.trim(),
-      department:document.getElementById('edit-cls-dept').value.trim(),
-      teacher:document.getElementById('edit-cls-teacher').value.trim(),
+function saveEditClass(e) {
+  e.preventDefault();
+  try {
+    const id = document.getElementById('edit-cls-id').value;
+    const body = {
+      name:       document.getElementById('edit-cls-name').value.trim(),
+      department: document.getElementById('edit-cls-dept').value.trim(),
+      teacher:    document.getElementById('edit-cls-teacher').value.trim(),
     };
-    await apiFetch(`/classes/${id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    toast('Đã cập nhật lớp học!','success');
+    localAPI.updateClass(id, body);
+    toast('Đã cập nhật lớp học!', 'success');
     closeModal('modal-edit-class');
-    await loadClasses();
-  }
+    loadClasses();
+  } catch(err) { toast(err.message, 'error'); }
+}
 
-  function renderGradesTable(data){
-    const tbody=document.getElementById('gd-tbody');
-    document.getElementById('gd-count').textContent=`${data.length} bản ghi điểm`;
-    if(!data.length){tbody.innerHTML=`<tr><td colspan="6"><div class="empty"><div class="empty-icon">📝</div><p>Chưa có điểm nào</p></div></td></tr>`;return;}
-    
-    const isTeacher = currentUser && currentUser.role === 'teacher';
-    
-    tbody.innerHTML=data.map(g=>{
-      const sv=allStudents.find(s=>s.id===g.studentId);
-      return`<tr>
-        <td>${sv?`<strong>${sv.fullName}</strong>`:`<span class="badge badge-gray">${g.studentId}</span>`}</td>
-        <td>${g.subject}</td>
-        <td><div class="score-bar"><div class="score-track" style="width:80px;"><div class="score-fill" style="width:${g.score*10}%;background:${scoreColor(g.score)}"></div></div><strong style="color:${scoreColor(g.score)}">${g.score}</strong></div></td>
-        <td>${scoreClassLabel(g.score)}</td>
-        <td>${g.semester||'–'}</td>
-        ${isTeacher ? `<td class="teacher-only-table"><div class="table-actions">
-          <button class="btn btn-warning btn-sm" onclick="openEditGrade('${g.id}')">✏️</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteGrade('${g.id}')">🗑</button>
-        </div></td>` : ''}
-      </tr>`;}).join('');
-  }
+// ── Grades CRUD ────────────────────────────────────────────────────────────
+function renderGradesTable(data) {
+  const tbody = document.getElementById('gd-tbody');
+  document.getElementById('gd-count').textContent = `${data.length} bản ghi điểm`;
+  if (!data.length) { tbody.innerHTML = `<tr><td colspan="6"><div class="empty"><div class="empty-icon">📝</div><p>Chưa có điểm nào</p></div></td></tr>`; return; }
+  const isTeacher = currentUser?.role === 'teacher';
+  tbody.innerHTML = data.map(g => {
+    const sv = allStudents.find(s => s.id === g.studentId);
+    return `<tr>
+      <td>${sv ? `<strong>${sv.fullName}</strong>` : `<span class="badge badge-gray">${g.studentId}</span>`}</td>
+      <td>${g.subject}</td>
+      <td><div class="score-bar"><div class="score-track" style="width:80px;"><div class="score-fill" style="width:${g.score*10}%;background:${scoreColor(g.score)}"></div></div><strong style="color:${scoreColor(g.score)}">${g.score}</strong></div></td>
+      <td>${scoreClassLabel(g.score)}</td>
+      <td>${g.semester||'–'}</td>
+      ${isTeacher ? `<td class="teacher-only-table"><div class="table-actions">
+        <button class="btn btn-warning btn-sm" onclick="openEditGrade('${g.id}')">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteGrade('${g.id}')">🗑</button>
+      </div></td>` : ''}
+    </tr>`;
+  }).join('');
+}
 
-  function filterGrades(){
-    const sid=document.getElementById('gd-filter-student').value;
-    if(!sid)return renderGradesTable(allGrades);
-    renderGradesTable(allGrades.filter(g=>g.studentId===sid));
-  }
+function filterGrades() {
+  const sid = document.getElementById('gd-filter-student').value;
+  if (!sid) return renderGradesTable(allGrades);
+  renderGradesTable(allGrades.filter(g => g.studentId === sid));
+}
 
-  async function addGrade(e){
-    e.preventDefault();
-    const body={
-      studentId:document.getElementById('gd-studentId').value,
-      subject:document.getElementById('gd-subject').value.trim(),
-      score:parseFloat(document.getElementById('gd-score').value),
-      semester:document.getElementById('gd-semester').value.trim()||undefined,
+function addGrade(e) {
+  e.preventDefault();
+  try {
+    const body = {
+      studentId: document.getElementById('gd-studentId').value,
+      subject:   document.getElementById('gd-subject').value.trim(),
+      score:     parseFloat(document.getElementById('gd-score').value),
+      semester:  document.getElementById('gd-semester').value.trim() || undefined,
     };
-    await apiFetch('/grades',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    toast('Đã lưu điểm thành công!','success');
+    localAPI.addGrade(body);
+    toast('Đã lưu điểm thành công!', 'success');
     e.target.reset();
-    await loadGrades();await loadSummary();
-  }
+    loadGrades(); loadSummary();
+  } catch(err) { toast(err.message, 'error'); }
+}
 
-  async function deleteGrade(id){
-    if(!confirm('Bạn có chắc muốn xóa điểm này?'))return;
-    await apiFetch(`/grades/${id}`,{method:'DELETE'});
-    toast('Đã xóa điểm','success');
-    await loadGrades();await loadSummary();
-  }
+function deleteGrade(id) {
+  if (!confirm('Bạn có chắc muốn xóa điểm này?')) return;
+  try {
+    localAPI.deleteGrade(id);
+    toast('Đã xóa điểm', 'success');
+    loadGrades(); loadSummary();
+  } catch(err) { toast(err.message, 'error'); }
+}
 
-  function openEditGrade(id){
-    const g=allGrades.find(x=>x.id===id);if(!g)return;
-    document.getElementById('edit-gd-id').value=g.id;
-    document.getElementById('edit-gd-subject').value=g.subject||'';
-    document.getElementById('edit-gd-score').value=g.score;
-    document.getElementById('edit-gd-semester').value=g.semester||'';
-    openModal('modal-edit-grade');
-  }
+function openEditGrade(id) {
+  const g = allGrades.find(x => x.id === id); if (!g) return;
+  document.getElementById('edit-gd-id').value = g.id;
+  document.getElementById('edit-gd-subject').value = g.subject || '';
+  document.getElementById('edit-gd-score').value = g.score;
+  document.getElementById('edit-gd-semester').value = g.semester || '';
+  openModal('modal-edit-grade');
+}
 
-  async function saveEditGrade(e){
-    e.preventDefault();
-    const id=document.getElementById('edit-gd-id').value;
-    const body={
-      subject:document.getElementById('edit-gd-subject').value.trim(),
-      score:parseFloat(document.getElementById('edit-gd-score').value),
-      semester:document.getElementById('edit-gd-semester').value.trim()||undefined,
+function saveEditGrade(e) {
+  e.preventDefault();
+  try {
+    const id = document.getElementById('edit-gd-id').value;
+    const body = {
+      subject:  document.getElementById('edit-gd-subject').value.trim(),
+      score:    parseFloat(document.getElementById('edit-gd-score').value),
+      semester: document.getElementById('edit-gd-semester').value.trim() || undefined,
     };
-    await apiFetch(`/grades/${id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    toast('Đã cập nhật điểm!','success');
+    localAPI.updateGrade(id, body);
+    toast('Đã cập nhật điểm!', 'success');
     closeModal('modal-edit-grade');
-    await loadGrades();await loadSummary();
-  }
+    loadGrades(); loadSummary();
+  } catch(err) { toast(err.message, 'error'); }
+}
 
-  function populateClassSelects(){
-    const opts='<option value="">-- Chưa xếp lớp --</option>'+
-      allClasses.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
-    document.getElementById('sv-classId').innerHTML=opts;
-  }
+// ── Selects ────────────────────────────────────────────────────────────────
+function populateClassSelects() {
+  const opts = '<option value="">-- Chưa xếp lớp --</option>' +
+    allClasses.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  document.getElementById('sv-classId').innerHTML = opts;
+}
+function populateStudentSelects() {
+  const opts = '<option value="">-- Chọn sinh viên --</option>' +
+    allStudents.map(s => `<option value="${s.id}">${s.fullName}</option>`).join('');
+  document.getElementById('gd-studentId').innerHTML = opts;
+  document.getElementById('gd-filter-student').innerHTML =
+    '<option value="">Tất cả sinh viên</option>' +
+    allStudents.map(s => `<option value="${s.id}">${s.fullName}</option>`).join('');
+}
 
-  function populateStudentSelects(){
-    const opts='<option value="">-- Chọn sinh viên --</option>'+
-      allStudents.map(s=>`<option value="${s.id}">${s.fullName}</option>`).join('');
-    document.getElementById('gd-studentId').innerHTML=opts;
-    document.getElementById('gd-filter-student').innerHTML=
-      '<option value="">Tất cả sinh viên</option>'+
-      allStudents.map(s=>`<option value="${s.id}">${s.fullName}</option>`).join('');
+// ── Search ─────────────────────────────────────────────────────────────────
+let searchTimer;
+function globalSearch() {
+  const q = document.getElementById('global-search').value.trim();
+  clearTimeout(searchTimer);
+  if (!q) {
+    document.getElementById('search-tbody').innerHTML =
+      `<tr><td colspan="7"><div class="empty"><div class="empty-icon">🔍</div><p>Nhập từ khóa để tìm kiếm</p></div></td></tr>`;
+    return;
   }
-
-  let searchTimer;
-  async function globalSearch(){
-    const q=document.getElementById('global-search').value.trim();
-    clearTimeout(searchTimer);
-    if(!q){
-      document.getElementById('search-tbody').innerHTML=
-        `<tr><td colspan="7"><div class="empty"><div class="empty-icon">🔍</div><p>Nhập từ khóa để tìm kiếm</p></div></td></tr>`;
+  searchTimer = setTimeout(() => {
+    const sess = getSession();
+    const data = localAPI.search(q, sess);
+    const tbody = document.getElementById('search-tbody');
+    if (!data.length) {
+      tbody.innerHTML = `<tr><td colspan="7"><div class="empty"><div class="empty-icon">😕</div><p>Không tìm thấy kết quả nào</p></div></td></tr>`;
       return;
     }
-    searchTimer=setTimeout(async()=>{
-      const data=await apiFetch(`/search?query=${encodeURIComponent(q)}`);
-      const tbody=document.getElementById('search-tbody');
-      if(!data.length){
-        tbody.innerHTML=`<tr><td colspan="7"><div class="empty"><div class="empty-icon">😕</div><p>Không tìm thấy kết quả nào</p></div></td></tr>`;
-        return;
-      }
-      
-      const isTeacher = currentUser && currentUser.role === 'teacher';
-      
-      // If student, API already filters. If teacher, we need allGrades to calculate average.
-      // Actually /students/:id/transcript can get average, but here we calculate manually.
-      // Wait, allGrades is only loaded for teachers. For students, we should use the transcript API or just not show average.
-      // Let's just fetch transcript for each result to get the average to be safe and clean.
-      
-      let html = '';
-      for (const s of data) {
-        // Fetch stats if needed
-        let avg = null;
-        try {
-          const t = await apiFetch(`/students/${s.id}/transcript`);
-          avg = t.average;
-        } catch(e) {}
-        
-        html += `<tr>
-          <td><span class="badge badge-gray">${s.id}</span></td>
-          <td><strong>${s.fullName}</strong></td>
-          <td>${s.dob||'–'}</td>
-          <td>${genderBadge(s.gender)}</td>
-          <td>${getClassName(s.classId)}</td>
-          <td>${avg!==null?`<strong style="color:${scoreColor(avg)}">${avg}</strong>`:'–'}</td>
-          <td><div class="table-actions">
-            <button class="btn btn-primary btn-sm" onclick="viewTranscript('${s.id}')">📋 Bảng điểm</button>
-          </div></td>
-        </tr>`;
-      }
-      tbody.innerHTML = html;
-    },300);
-  }
+    tbody.innerHTML = data.map(s => {
+      const sg = db.grades.filter(g => g.studentId === s.id);
+      const avg = sg.length ? (sg.reduce((a,g) => a+g.score, 0) / sg.length) : null;
+      return `<tr>
+        <td><span class="badge badge-gray">${s.id}</span></td>
+        <td><strong>${s.fullName}</strong></td>
+        <td>${s.dob||'–'}</td>
+        <td>${genderBadge(s.gender)}</td>
+        <td>${getClassName(s.classId)}</td>
+        <td>${avg!==null?`<strong style="color:${scoreColor(avg)}">${avg.toFixed(2)}</strong>`:'–'}</td>
+        <td><div class="table-actions">
+          <button class="btn btn-primary btn-sm" onclick="viewTranscript('${s.id}')">📋 Bảng điểm</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }, 250);
+}
 
-  async function init(){
-    // Only load these if we are authenticated
-    if (getAuthToken()) {
-      await loadClasses(); // Must load first for getClassName
-      await loadStudents();
-      await loadGrades();
-      await loadSummary();
-    }
-  }
-  
-  // Start the app
-  checkAuth();
+// ── Boot ───────────────────────────────────────────────────────────────────
+checkAuth();
 </script>
 </body>
 </html>
