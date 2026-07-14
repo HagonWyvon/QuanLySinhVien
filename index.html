@@ -516,60 +516,71 @@
 const STORE_KEY = 'qlhh_store';
 
 // ── Demo seed data ──────────────────────────────────────────────────────────
-const SEED_DATA = {
-  classes: [
-    { id: 'cls1', name: 'CNTT01', department: 'Công nghệ thông tin', teacher: 'TS. Nguyễn Văn Bình' },
-    { id: 'cls2', name: 'CNTT02', department: 'Công nghệ thông tin', teacher: 'ThS. Trần Thị Lan' },
-    { id: 'cls3', name: 'KTPM01', department: 'Kỹ thuật phần mềm',  teacher: 'PGS. Lê Minh Tuấn' },
-    { id: 'cls4', name: 'HTTT01', department: 'Hệ thống thông tin',  teacher: 'TS. Phạm Quốc Hùng' },
-  ],
-  students: [
-    { id: 'sv001', fullName: 'Nguyễn Thị Mai Anh',  dob: '2003-04-15', gender: 'Nữ',  phone: '0901234567', email: 'maianh@email.com',    address: '12 Lê Lợi, Q.1, TP.HCM',           classId: 'cls1' },
-    { id: 'sv002', fullName: 'Trần Văn Khoa',        dob: '2002-11-20', gender: 'Nam', phone: '0912345678', email: 'khoa.tran@email.com',  address: '45 Trần Hưng Đạo, Q.5, TP.HCM',    classId: 'cls1' },
-    { id: 'sv003', fullName: 'Lê Thị Hương Giang',   dob: '2003-07-08', gender: 'Nữ',  phone: '0923456789', email: 'giang.le@email.com',   address: '78 Nguyễn Trãi, Q.Tân Bình',        classId: 'cls2' },
-    { id: 'sv004', fullName: 'Phạm Minh Đức',        dob: '2002-03-25', gender: 'Nam', phone: '0934567890', email: 'duc.pham@email.com',   address: '23 CMT8, Q.3, TP.HCM',              classId: 'cls2' },
-    { id: 'sv005', fullName: 'Hoàng Thị Ngọc Linh',  dob: '2003-09-12', gender: 'Nữ',  phone: '0945678901', email: 'linh.hoang@email.com', address: '56 Điện Biên Phủ, Q.Bình Thạnh',    classId: 'cls3' },
-    { id: 'sv006', fullName: 'Vũ Quốc Bảo',          dob: '2001-12-30', gender: 'Nam', phone: '0956789012', email: 'bao.vu@email.com',     address: '89 Lạc Long Quân, Q.11',            classId: 'cls3' },
-    { id: 'sv007', fullName: 'Đặng Thị Thu Hà',      dob: '2003-06-18', gender: 'Nữ',  phone: '0967890123', email: 'ha.dang@email.com',    address: '34 Phan Văn Trị, Q.Gò Vấp',         classId: 'cls4' },
-    { id: 'sv008', fullName: 'Bùi Văn Tiến',         dob: '2002-08-05', gender: 'Nam', phone: '0978901234', email: 'tien.bui@email.com',   address: '67 Nguyễn Oanh, Q.Gò Vấp',          classId: 'cls4' },
-    { id: 'sv009', fullName: 'Ngô Thị Ánh Tuyết',    dob: '2003-02-14', gender: 'Nữ',  phone: '0989012345', email: 'tuyet.ngo@email.com',  address: '11 Âu Cơ, Q.Tân Phú',              classId: 'cls1' },
-    { id: 'sv010', fullName: 'Dương Văn Thắng',       dob: '2002-05-22', gender: 'Nam', phone: '0990123456', email: 'thang.duong@email.com',address: '90 Cộng Hòa, Q.Tân Bình',           classId: 'cls3' },
-  ],
-  grades: [
-    // sv001 – Nguyễn Thị Mai Anh (Giỏi)
-    { id: 'g001', studentId: 'sv001', subject: 'Lập trình Web',       score: 9.0,  semester: 'HK1 2024-2025' },
-    { id: 'g002', studentId: 'sv001', subject: 'Cơ sở dữ liệu',       score: 8.5,  semester: 'HK1 2024-2025' },
-    { id: 'g003', studentId: 'sv001', subject: 'Mạng máy tính',        score: 8.0,  semester: 'HK2 2024-2025' },
-    // sv002 – Trần Văn Khoa (Khá)
-    { id: 'g004', studentId: 'sv002', subject: 'Lập trình Web',       score: 7.5,  semester: 'HK1 2024-2025' },
-    { id: 'g005', studentId: 'sv002', subject: 'Cơ sở dữ liệu',       score: 6.8,  semester: 'HK1 2024-2025' },
-    { id: 'g006', studentId: 'sv002', subject: 'Giải thuật',           score: 7.2,  semester: 'HK2 2024-2025' },
-    // sv003 – Lê Thị Hương Giang (Giỏi)
-    { id: 'g007', studentId: 'sv003', subject: 'Toán cao cấp',         score: 9.5,  semester: 'HK1 2024-2025' },
-    { id: 'g008', studentId: 'sv003', subject: 'Lập trình hướng đối tượng', score: 9.0, semester: 'HK1 2024-2025' },
-    // sv004 – Phạm Minh Đức (Trung bình)
-    { id: 'g009', studentId: 'sv004', subject: 'Toán cao cấp',         score: 5.5,  semester: 'HK1 2024-2025' },
-    { id: 'g010', studentId: 'sv004', subject: 'Vật lý đại cương',     score: 5.0,  semester: 'HK2 2024-2025' },
-    // sv005 – Hoàng Thị Ngọc Linh (Giỏi)
-    { id: 'g011', studentId: 'sv005', subject: 'Kiểm thử phần mềm',    score: 8.8,  semester: 'HK1 2024-2025' },
-    { id: 'g012', studentId: 'sv005', subject: 'Quản lý dự án CNTT',   score: 9.2,  semester: 'HK2 2024-2025' },
-    // sv006 – Vũ Quốc Bảo (Yếu)
-    { id: 'g013', studentId: 'sv006', subject: 'Lập trình hướng đối tượng', score: 4.0, semester: 'HK1 2024-2025' },
-    { id: 'g014', studentId: 'sv006', subject: 'Cơ sở dữ liệu',       score: 4.5,  semester: 'HK1 2024-2025' },
-    // sv007 – Đặng Thị Thu Hà (Khá)
-    { id: 'g015', studentId: 'sv007', subject: 'Phân tích hệ thống',   score: 7.8,  semester: 'HK1 2024-2025' },
-    { id: 'g016', studentId: 'sv007', subject: 'Lập trình Web',       score: 8.0,  semester: 'HK2 2024-2025' },
-    // sv008 – Bùi Văn Tiến (Trung bình)
-    { id: 'g017', studentId: 'sv008', subject: 'Mạng máy tính',        score: 6.0,  semester: 'HK1 2024-2025' },
-    { id: 'g018', studentId: 'sv008', subject: 'An toàn thông tin',     score: 5.8,  semester: 'HK2 2024-2025' },
-    // sv009 – Ngô Thị Ánh Tuyết (Giỏi)
-    { id: 'g019', studentId: 'sv009', subject: 'Trí tuệ nhân tạo',     score: 9.3,  semester: 'HK1 2024-2025' },
-    { id: 'g020', studentId: 'sv009', subject: 'Học máy',              score: 8.7,  semester: 'HK2 2024-2025' },
-    // sv010 – Dương Văn Thắng (Khá)
-    { id: 'g021', studentId: 'sv010', subject: 'Kiểm thử phần mềm',    score: 7.0,  semester: 'HK1 2024-2025' },
-    { id: 'g022', studentId: 'sv010', subject: 'Quản lý dự án CNTT',   score: 6.9,  semester: 'HK2 2024-2025' },
-  ]
-};
+const SEED_DATA = (function() {
+  const classes = [];
+  const students = [];
+  const grades = [];
+  const subjects = ['Toán cao cấp', 'Lập trình Web', 'Cơ sở dữ liệu', 'Mạng máy tính', 'Kiểm thử phần mềm', 'Phân tích hệ thống', 'Học máy', 'Trí tuệ nhân tạo'];
+  const firstNames = ['Nguyễn', 'Trần', 'Lê', 'Phạm', 'Hoàng', 'Huỳnh', 'Phan', 'Vũ', 'Võ', 'Đặng', 'Bùi', 'Đỗ', 'Hồ', 'Ngô', 'Dương', 'Lý'];
+  const middleNames = ['Văn', 'Thị', 'Hữu', 'Đức', 'Thanh', 'Ngọc', 'Minh', 'Xuân', 'Quang', 'Hải'];
+  const lastNames = ['Anh', 'Bình', 'Cường', 'Dũng', 'Em', 'Giang', 'Hà', 'Khánh', 'Lan', 'Mai', 'Nam', 'Oanh', 'Phúc', 'Quân', 'Sơn', 'Tài', 'Uyên', 'Vinh', 'Yến'];
+
+  const getRandomItem = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const getRandomScore = () => (Math.random() * 6 + 4).toFixed(1); // 4.0 to 10.0
+
+  // 10 Classes, each with 1-2 teachers
+  for (let i = 1; i <= 10; i++) {
+    const isTwoTeachers = Math.random() > 0.5;
+    const t1 = `GV. ${getRandomItem(firstNames)} ${getRandomItem(lastNames)}`;
+    const t2 = `GV. ${getRandomItem(firstNames)} ${getRandomItem(lastNames)}`;
+    const teacherStr = isTwoTeachers ? `${t1}, ${t2}` : t1;
+
+    classes.push({
+      id: `cls${i}`,
+      name: `KTPM0${i}`,
+      department: 'Kỹ thuật phần mềm',
+      teacher: teacherStr
+    });
+  }
+
+  // 500 Students
+  for (let i = 1; i <= 500; i++) {
+    const sId = `sv${i.toString().padStart(3, '0')}`;
+    const fName = `${getRandomItem(firstNames)} ${getRandomItem(middleNames)} ${getRandomItem(lastNames)}`;
+    const gender = Math.random() > 0.5 ? 'Nam' : 'Nữ';
+    const cId = `cls${Math.floor(Math.random() * 10) + 1}`;
+
+    students.push({
+      id: sId,
+      fullName: fName,
+      dob: `200${Math.floor(Math.random() * 3) + 1}-0${Math.floor(Math.random() * 8) + 1}-1${Math.floor(Math.random() * 8) + 1}`,
+      gender: gender,
+      phone: `09${Math.floor(Math.random() * 80000000 + 10000000)}`,
+      email: `student${i}@email.com`,
+      address: `${Math.floor(Math.random() * 100) + 1} Đường số ${Math.floor(Math.random() * 10) + 1}, TP.HCM`,
+      classId: cId
+    });
+
+    // 3-5 random grades per student
+    const numGrades = Math.floor(Math.random() * 3) + 3;
+    const studentSubjects = [...subjects].sort(() => 0.5 - Math.random()).slice(0, numGrades);
+    
+    studentSubjects.forEach((sub, idx) => {
+      grades.push({
+        id: `g_${sId}_${idx}`,
+        studentId: sId,
+        subject: sub,
+        score: parseFloat(getRandomScore()),
+        semester: 'HK1 2024-2025'
+      });
+    });
+  }
+
+  // To make sure demo login `sinhvien01` works properly, we will hardcode the first student to specific ID and assign to cls1
+  students[0] = { id: 'sv001', fullName: 'Nguyễn Thị Mai Anh (Demo)', dob: '2003-04-15', gender: 'Nữ', phone: '0901234567', email: 'maianh@email.com', address: '12 Lê Lợi, TP.HCM', classId: 'cls1' };
+
+  return { classes, students, grades };
+})();
 
 // ── In-memory users (not persisted — resets on reload like the old server) ─
 const USERS = [
@@ -582,9 +593,15 @@ const USERS = [
 function loadStore() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      // Automatically re-seed if the current data doesn't have exactly 500 students
+      if (parsed.students && parsed.students.length === 500) {
+        return parsed;
+      }
+    }
   } catch(e) {}
-  // First run — seed demo data
+  // First run or forced reseeding — seed demo data
   const initial = { students: SEED_DATA.students, classes: SEED_DATA.classes, grades: SEED_DATA.grades };
   saveStore(initial);
   return initial;
